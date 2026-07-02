@@ -1,580 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pratik Thorat | Full Stack Developer</title>
-    <meta name="description" content="Pratik Thorat - Full Stack Developer. I build things for the web and explore AI.">
-    <meta property="og:title" content="Pratik Thorat | Full Stack Developer">
-    <meta property="og:description"
-        content="Portfolio of Pratik Thorat. Featuring AI visualizations, futuristic e-commerce, and productivity apps.">
-    <meta property="og:image" content="images/profile.jpg?v=1.1.2">
-    <meta property="og:url" content="https://pratikthorat.com">
-    <meta property="og:type" content="website">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Pratik Thorat | Full Stack Developer">
-    <meta name="twitter:description" content="I build systems, not just websites. Explore my work in AI and Web.">
-    <meta name="twitter:image" content="images/profile.jpg?v=1.1.2">
-    <!-- Google Fonts (Syne for headings, Plus Jakarta Sans for body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/style.css?v=1.1.2">
-    <link rel="icon" type="image/jpg" href="images/profile.jpg?v=1.1.2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pratik Thorat | Full Stack Developer & AI Engineer</title>
+<meta name="description" content="Pratik Thorat — Full Stack Developer and AI Engineer building fast, scalable products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css?v=2.0.0">
+<link rel="icon" type="image/jpg" href="images/profile.jpg">
 </head>
-
 <body>
-    <!-- Cyberpunk Ambient Grid Overlay -->
-    <div class="cyber-grid"></div>
+<div class="glow-blob blob-1"></div>
+<div class="glow-blob blob-2"></div>
+<div class="glow-blob blob-3"></div>
+<div class="cyber-grid"></div>
+<canvas id="bg-canvas"></canvas>
+<div class="cursor"></div>
+<div class="cursor-follower"><div class="reticle-dot"></div></div>
+<div class="loading" id="loading">
+  <div class="spinner-box">
+    <div class="spinner-circle circle-1"></div>
+    <div class="spinner-circle circle-2"></div>
+    <div class="spinner-text">Loading...</div>
+  </div>
+</div>
+<div class="notification" id="notification"></div>
+<div class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></div>
+<div class="scroll-to-top" id="scrollToTop"><i class="fas fa-arrow-up"></i></div>
+<div class="nav-container glass" id="navbar">
+  <nav class="container nav-inner">
+    <a href="#home" class="logo hacker-text" data-value="PT">PT</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certificates">Certs</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+  </nav>
+</div>
+<header id="home">
+  <div class="container hero-inner">
+    <div class="hero-badge"><span class="badge-pulse"></span>Available for Work</div>
+    <div class="profile-container" data-tilt>
+      <div class="profile-img">
+        <img src="images/profile.jpg?v=1.1.2" alt="Pratik Thorat" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="fallback-icon"><i class="fas fa-user"></i></div>
+      </div>
+      <div class="profile-ring ring-1"></div>
+      <div class="profile-ring ring-2"></div>
+    </div>
+    <h1 class="hero-name">Pratik <span class="text-gradient">Thorat</span></h1>
+    <p class="hero-role">Full Stack Developer &amp; AI Engineer</p>
+    <div class="typing-text" id="typingText"></div>
+    <p class="hero-bio">Building fast, scalable &amp; beautiful digital products.<br>Founder of <span class="text-amber">IP Verse</span> &mdash; my own digital empire.</p>
+    <div class="social-links">
+      <a href="https://github.com/ipverse1918" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.instagram.com/pratik_pt1908" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="mailto:ipverse1918@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary magnetic">View My Work</a>
+      <a href="#about" class="btn btn-ghost magnetic">About Me</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-number">102+</span><span class="stat-label">Projects</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><span class="stat-number">10+</span><span class="stat-label">Certifications</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat-item"><span class="stat-number">&infin;</span><span class="stat-label">Learning</span></div>
+    </div>
+    <div class="hud-ticker-container">
+      <span class="ticker-label">Currently</span>
+      <span class="ticker-arrow">&rarr;</span>
+      <div class="ticker-wrapper">
+        <div class="ticker-content">
+          <span>Building AI-powered systems from scratch...</span>
+          <span>Open to freelance &amp; collaboration...</span>
+          <span>Exploring LLMs, agents &amp; voice AI...</span>
+          <span>Crafting pixel-perfect UI experiences...</span>
+          <span>Growing IP Verse &mdash; my digital empire...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><div class="scroll-line"></div></div>
+</header>
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">01 / About</span>
+      <h2 class="section-title">Who I Am</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-bio">
+        <p>I'm a passionate Full Stack Developer focused on creating modern digital experiences that combine clean design, powerful functionality, and real-world impact.</p>
+        <p>Inspired by the cosmos and precision of astrophysics, I transform ambitious ideas into polished products that feel smooth, fast, and intuitive.</p>
+        <p>I'm actively building my own digital empire &mdash; <strong>IP Verse</strong> &mdash; an ecosystem for next-generation intelligence and scalable architectures.</p>
+        <div class="about-traits">
+          <div class="trait"><div class="trait-icon"><i class="fas fa-bolt"></i></div><span>High-performance, scalable development</span></div>
+          <div class="trait"><div class="trait-icon"><i class="fas fa-wand-magic-sparkles"></i></div><span>Pixel-perfect UI/UX experiences</span></div>
+          <div class="trait"><div class="trait-icon"><i class="fas fa-brain"></i></div><span>AI integration &amp; automation solutions</span></div>
+          <div class="trait"><div class="trait-icon"><i class="fas fa-shield-halved"></i></div><span>Secure architecture &amp; clean code</span></div>
+          <div class="trait"><div class="trait-icon"><i class="fas fa-network-wired"></i></div><span>CI/CD pipelines &amp; cloud-native deployments</span></div>
+          <div class="trait"><div class="trait-icon"><i class="fas fa-microphone"></i></div><span>Voice AI &amp; real-time streaming systems</span></div>
+        </div>
+      </div>
+      <div class="about-sidebar">
+        <div class="glass-card info-card">
+          <div class="card-top-bar"></div>
+          <div class="info-rows">
+            <div class="info-row"><span class="info-label">Name</span><span class="info-val">Pratik Thorat</span></div>
+            <div class="info-row"><span class="info-label">Role</span><span class="info-val">Full Stack + AI Engineer</span></div>
+            <div class="info-row"><span class="info-label">Stack</span><span class="info-val">Python &middot; JS &middot; React &middot; Linux</span></div>
+            <div class="info-row"><span class="info-label">Location</span><span class="info-val">India &#127470;&#127475;</span></div>
+            <div class="info-row"><span class="info-label">Status</span><span class="info-val status-available"><span class="pulse-dot"></span>Open to Work</span></div>
+            <div class="info-row"><span class="info-label">Building</span><span class="info-val info-empire"><i class="fas fa-crown"></i> IP Verse</span></div>
+          </div>
+        </div>
+        <div class="glass-card interests-card">
+          <h4 class="interests-title">Beyond Coding</h4>
+          <div class="interest-tags">
+            <span class="itag"><i class="fas fa-chess-knight"></i> Chess</span>
+            <span class="itag"><i class="fas fa-user-astronaut"></i> Cosmology</span>
+            <span class="itag"><i class="fab fa-linux"></i> Linux</span>
+            <span class="itag"><i class="fas fa-circle-play"></i> Anime</span>
+            <span class="itag"><i class="fas fa-meteor"></i> Astronomy</span>
+            <span class="itag"><i class="fas fa-satellite"></i> Space</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <blockquote class="about-quote">&ldquo;Great products are built where technology, creativity, and curiosity come together.&rdquo;</blockquote>
+  </div>
+</section>
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">02 / Work</span>
+      <h2 class="section-title">What I've Built</h2>
+    </div>
+    <div class="projects-note"><i class="fas fa-info-circle"></i> These are interactive demos. Production versions include full backend, auth, and advanced features.</div>
+    <div class="projects-category">
+      <h3 class="category-title"><i class="fas fa-brain text-gradient"></i> AI Assistants &amp; Neural Agents</h3>
+      <div class="projects-grid">
 
-    <!-- Animated Ambient Glow Blobs -->
-    <div class="glow-blob blob-1"></div>
-    <div class="glow-blob blob-2"></div>
-    <div class="glow-blob blob-3"></div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/saturday.png" alt="SATURDAY AI" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"></div>
+            <span class="project-badge">Voice AI</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">S.A.T.U.R.D.A.Y &mdash; Personal AI</h3><span class="status-chip green">Active</span></div>
+            <p class="project-desc">Cross-platform voice AI with Gemini Live API, real-time audio, 8-layer persistent memory, and deep integrations across Notion, Drive, Gmail.</p>
+            <div class="tech-stack"><span class="tech-badge">Python</span><span class="tech-badge">Gemini Live</span><span class="tech-badge">RAG Memory</span><span class="tech-badge">Playwright</span></div>
+          </div>
+        </div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/ip_codemaker_agent.png" alt="IP Codemaker Agent" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"></div>
+            <span class="project-badge">AI</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">IP Codemaker Agent (ip_agent_001)</h3><span class="status-chip green">Active</span></div>
+            <p class="project-desc">Autonomous AI developer assistant for the IP Verse ecosystem featuring a React 3D Neural Vortex dashboard, real-time telemetry HUD, and dual theme synchronization.</p>
+            <div class="tech-stack"><span class="tech-badge">Rust</span><span class="tech-badge">React</span><span class="tech-badge">Tauri</span><span class="tech-badge">AI Agents</span></div>
+          </div>
+        </div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/ip_vexa.png" alt="IP Vexa" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"></div>
+            <span class="project-badge">Voice AI</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">IP Vexa &mdash; Next-Gen AI Assistant</h3><span class="status-chip green">Active</span></div>
+            <p class="project-desc">Next-generation autonomous virtual assistant engine designed for multi-modal interactions. Features real-time speech-to-text integration, memory system, and voice interface.</p>
+            <div class="tech-stack"><span class="tech-badge">Python</span><span class="tech-badge">FastAPI</span><span class="tech-badge">WebSockets</span><span class="tech-badge">Voice AI</span></div>
+          </div>
+        </div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/ip_prime_os.png" alt="IP Prime OS" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"></div>
+            <span class="project-badge">OS Shell</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">IP Prime OS &mdash; Autonomous AI Desktop Shell</h3><span class="status-chip green">Active</span></div>
+            <p class="project-desc">A real-time, voice-driven AI desktop Operating System shell and agentic workspace built for Pratik Thorat. Featuring a PyQt6 glassmorphic HUD, an 8-layer memory brain, settings controller, and a command swarm of 12 specialized autonomous AI agents (the IP Army).</p>
+            <div class="tech-stack"><span class="tech-badge">Python / PyQt6</span><span class="tech-badge">Google GenAI</span><span class="tech-badge">AI Army Swarm</span><span class="tech-badge">Cyber Security</span></div>
+          </div>
+        </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-follower">
-        <div class="reticle-dot"></div>
+      </div>
     </div>
 
-    <!-- Loading Animation -->
-    <div class="loading" id="loading">
-        <div class="spinner-box">
-            <div class="spinner-circle circle-1"></div>
-            <div class="spinner-circle circle-2"></div>
-            <div class="spinner-text">INITIALIZING SYSTEMS...</div>
+    <div class="projects-category">
+      <h3 class="category-title"><i class="fas fa-layer-group text-gradient"></i> Web Platforms &amp; Utilities</h3>
+      <div class="projects-grid">
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/sms_logo.png" alt="SMS Payload System" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"><a href="https://sms-payload-system.onrender.com" class="project-overlay-btn" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+            <span class="project-badge">Featured</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">SMS Payload System v5.0</h3><span class="status-chip green">Stable</span></div>
+            <p class="project-desc">Advanced security utility for testing SMS routing with real-time SSE event logging and interactive terminal console.</p>
+            <div class="tech-stack"><span class="tech-badge">Python</span><span class="tech-badge">Flask</span><span class="tech-badge">SSE</span><span class="tech-badge">Terminal UI</span></div>
+            <div class="project-links"><a href="https://sms-payload-system.onrender.com" class="project-link demo-link" magnetic target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+          </div>
         </div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/streamvault.png" alt="StreamVault" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"><a href="https://yt-download-pro.onrender.com" class="project-overlay-btn" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+            <span class="project-badge">Featured</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">StreamVault &mdash; YouTube Downloader</h3><span class="status-chip green">Stable</span></div>
+            <p class="project-desc">High-performance video and audio downloader featuring real-time download status, multi-format and resolution support, and a clean, responsive user interface.</p>
+            <div class="tech-stack"><span class="tech-badge">Python</span><span class="tech-badge">Flask</span><span class="tech-badge">yt-dlp</span><span class="tech-badge">JavaScript</span></div>
+            <div class="project-links"><a href="https://yt-download-pro.onrender.com" class="project-link demo-link" magnetic target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+          </div>
+        </div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/ip_chesshub.png" alt="IP Chess Hub" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"><a href="https://ip-chesshub.netlify.app/" class="project-overlay-btn" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+            <span class="project-badge">Featured</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">IP Chess Hub &mdash; Multiplayer Platform</h3><span class="status-chip green">Active</span></div>
+            <p class="project-desc">Real-time multiplayer chess platform featuring automated matchmaking, interactive game lobbies, live matchmaking chats, and tactical engine analysis.</p>
+            <div class="tech-stack"><span class="tech-badge">React</span><span class="tech-badge">Node.js</span><span class="tech-badge">Socket.io</span><span class="tech-badge">Vite</span></div>
+            <div class="project-links"><a href="https://ip-chesshub.netlify.app/" class="project-link demo-link" magnetic target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+          </div>
+        </div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/ip_api_vault.png" alt="IP API Vault" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"><a href="https://ip-api-vault.netlify.app/" class="project-overlay-btn" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+            <span class="project-badge">Featured</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">IP API Vault &mdash; Gateway &amp; Registry</h3><span class="status-chip green">Stable</span></div>
+            <p class="project-desc">Central documentation registry and secure gateway for IP Verse APIs. Supports token authentication, key management, request telemetry, and interactive endpoints testing.</p>
+            <div class="tech-stack"><span class="tech-badge">Node.js</span><span class="tech-badge">Express</span><span class="tech-badge">React</span><span class="tech-badge">API Registry</span></div>
+            <div class="project-links"><a href="https://ip-api-vault.netlify.app/" class="project-link demo-link" magnetic target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+          </div>
+        </div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/global_intel_dashboard.png" alt="Global Intel Dashboard" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"><a href="https://ip-globalintel.netlify.app/" class="project-overlay-btn" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+            <span class="project-badge">Featured</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">Global Intel Dashboard</h3><span class="status-chip green">Active</span></div>
+            <p class="project-desc">Real-time intelligence aggregation platform featuring map-based threat visualization, threat level indicators, world news ingestion feeds, and advanced telemetry analytics.</p>
+            <div class="tech-stack"><span class="tech-badge">React</span><span class="tech-badge">Vite</span><span class="tech-badge">Leaflet.js</span><span class="tech-badge">TailwindCSS</span></div>
+            <div class="project-links"><a href="https://ip-globalintel.netlify.app/" class="project-link demo-link" magnetic target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+          </div>
+        </div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/yogsala.png" alt="Shivans Yogsala" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"><a href="https://shivans-yogsala.netlify.app/" class="project-overlay-btn" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+            <span class="project-badge">Client Work</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">Shivans Yogsala</h3><span class="status-chip green">Stable</span></div>
+            <p class="project-desc">Premium local SEO service website for yoga home tutoring in Delhi. High-conversion, fully responsive with custom background media reels.</p>
+            <div class="tech-stack"><span class="tech-badge">HTML5</span><span class="tech-badge">CSS3</span><span class="tech-badge">JavaScript</span><span class="tech-badge">Local SEO</span></div>
+            <div class="project-links"><a href="https://shivans-yogsala.netlify.app/" class="project-link demo-link" magnetic target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+          </div>
+        </div>
+        <div class="project-card spotlight-card" data-tilt>
+          <div class="project-img">
+            <img src="images/voxflow_shot.png" alt="VoxFlow" onerror="this.src='images/profile.jpg'">
+            <div class="project-img-overlay"><a href="https://ip-voxflow.netlify.app/" class="project-overlay-btn" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+            <span class="project-badge">Voice AI</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">VoxFlow &mdash; Voice Calling Simulator</h3><span class="status-chip green">Active</span></div>
+            <p class="project-desc">AI-powered voice calling simulator for interactive sales &amp; customer support training. Powered by Google's Gemini Live API, it provides real-time voice streaming with dynamic personalities and generates instant call performance audit reports with recording playbacks.</p>
+            <div class="tech-stack"><span class="tech-badge">Gemini Live API</span><span class="tech-badge">Voice Streaming</span><span class="tech-badge">React</span><span class="tech-badge">TailwindCSS</span></div>
+            <div class="project-links"><a href="https://ip-voxflow.netlify.app/" class="project-link demo-link" magnetic target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a></div>
+          </div>
+        </div>
+        <div class="project-card spotlight-card music-card" data-tilt>
+          <div class="project-img">
+            <img src="images/the_great_offline.png" alt="The Great Offline" onerror="this.src='images/profile.jpg'">
+            <span class="project-badge">Original Music</span>
+          </div>
+          <div class="project-info">
+            <div class="project-header-row"><h3 class="project-title">The Great Offline</h3><span class="status-chip purple">Original</span></div>
+            <p class="project-desc">An atmospheric cybernetic soundscape composed by Pratik Thorat, blending dark ambient synths and celestial signals. Listen to the track directly below.</p>
+            <div class="tech-stack"><span class="tech-badge">Ambient Synth</span><span class="tech-badge">Production</span><span class="tech-badge">Audio</span></div>
+            <div class="custom-audio-player glass">
+              <audio id="greatOfflineAudio" src="/The Great Offline.mp3" preload="none"></audio>
+              <button class="player-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
+              <div class="player-progress-container" id="progressContainer">
+                <div class="player-progress" id="progressBar"></div>
+              </div>
+              <span class="player-time" id="playerTime">0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">03 / Skills</span>
+      <h2 class="section-title">My Expertise</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-laptop-code"></i></div><h3 class="skill-title">Web Development</h3><p>Scalable websites and premium modern web apps.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-paint-brush"></i></div><h3 class="skill-title">Frontend UI/UX</h3><p>Gorgeous, responsive interfaces with smooth transitions.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-server"></i></div><h3 class="skill-title">Backend Systems</h3><p>Robust server-side systems with Node.js and Python.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-brain"></i></div><h3 class="skill-title">Artificial Intelligence</h3><p>Custom LLM integrations and autonomous agent architectures.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-microchip"></i></div><h3 class="skill-title">Machine Learning</h3><p>Neural networks, computer vision, predictive modeling.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-user-secret"></i></div><h3 class="skill-title">Cybersecurity</h3><p>Penetration testing, vulnerability research, payloads.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fab fa-redhat"></i></div><h3 class="skill-title">Red Hat &amp; Linux</h3><p>Systems administration, advanced scripting, deployments.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-cloud"></i></div><h3 class="skill-title">Cloud &amp; DevOps</h3><p>CI/CD automation, Docker, secure hosting and infra.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-cube"></i></div><h3 class="skill-title">Immersive Web</h3><p>High-performance 3D WebGL with Three.js and GSAP.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-microphone-lines"></i></div><h3 class="skill-title">Voice AI</h3><p>Speech pipelines, transcription, real-time audio systems.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-tower-broadcast"></i></div><h3 class="skill-title">Real-time Streaming</h3><p>SSE, WebSockets, event-driven logs and data feeds.</p></div>
+      <div class="skill-card"><div class="skill-icon"><i class="fas fa-database"></i></div><h3 class="skill-title">Database Architecture</h3><p>Schema modeling, performance tuning (SQL, NoSQL, Redis).</p></div>
+    </div>
+    <div class="tech-stack-section">
+      <h3 class="stack-title">Core Stack</h3>
+      <div class="stack-pills">
+        <div class="stack-pill"><i class="fab fa-python"></i> Python</div>
+        <div class="stack-pill"><i class="fab fa-js"></i> JavaScript</div>
+        <div class="stack-pill"><i class="fab fa-react"></i> React</div>
+        <div class="stack-pill"><i class="fab fa-node-js"></i> Node.js</div>
+        <div class="stack-pill"><i class="fab fa-html5"></i> HTML5</div>
+        <div class="stack-pill"><i class="fab fa-css3-alt"></i> CSS3</div>
+        <div class="stack-pill"><i class="fab fa-linux"></i> Linux</div>
+        <div class="stack-pill"><i class="fab fa-redhat"></i> RHEL</div>
+        <div class="stack-pill"><i class="fas fa-database"></i> SQL / NoSQL</div>
+        <div class="stack-pill"><i class="fas fa-cloud"></i> Cloud</div>
+        <div class="stack-pill"><i class="fas fa-cube"></i> Three.js</div>
+        <div class="stack-pill"><i class="fas fa-brain"></i> AI / ML</div>
+      </div>
+    </div>
+    <div class="progress-bars">
+      <div class="progress-item"><div class="progress-info"><span>HTML / CSS &amp; UI Design</span><span>95%</span></div><div class="progress-bar"><div class="progress-fill" data-width="95"></div></div></div>
+      <div class="progress-item"><div class="progress-info"><span>JavaScript / TypeScript</span><span>92%</span></div><div class="progress-bar"><div class="progress-fill" data-width="92"></div></div></div>
+      <div class="progress-item"><div class="progress-info"><span>React &amp; Next.js</span><span>88%</span></div><div class="progress-bar"><div class="progress-fill" data-width="88"></div></div></div>
+      <div class="progress-item"><div class="progress-info"><span>Python &amp; AI</span><span>90%</span></div><div class="progress-bar"><div class="progress-fill" data-width="90"></div></div></div>
+      <div class="progress-item"><div class="progress-info"><span>Machine &amp; Deep Learning</span><span>88%</span></div><div class="progress-bar"><div class="progress-fill" data-width="88"></div></div></div>
+      <div class="progress-item"><div class="progress-info"><span>Cybersecurity &amp; Pentesting</span><span>86%</span></div><div class="progress-bar"><div class="progress-fill" data-width="86"></div></div></div>
+      <div class="progress-item"><div class="progress-info"><span>Red Hat Enterprise Linux</span><span>87%</span></div><div class="progress-bar"><div class="progress-fill" data-width="87"></div></div></div>
+      <div class="progress-item"><div class="progress-info"><span>Node.js / Express</span><span>85%</span></div><div class="progress-bar"><div class="progress-fill" data-width="85"></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="certificates" id="certificates">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">04 / Credentials</span>
+      <h2 class="section-title">Certifications &amp; Achievements</h2>
     </div>
 
-    <!-- Notification System -->
-    <div class="notification" id="notification"></div>
-
-    <!-- 3D Background -->
-    <canvas id="bg-canvas"></canvas>
-
-
-
-    <!-- Theme Toggle -->
-    <div class="theme-toggle" id="themeToggle">
-        <i class="fas fa-moon"></i>
+    <!-- Subsection: Golden Tickets -->
+    <div class="cert-subsection">
+      <h3 class="cert-subsection-title"><i class="fas fa-ticket-alt text-gradient"></i> Golden Tickets</h3>
+      <div class="certificates-grid">
+        <div class="cert-card" data-category="gold" data-tilt data-hash="NINU-GT-01-AIP-89B2" data-verification="Verified / Active" data-date="June 2026" data-serial="GT-01 / AI-PRES"><div class="cert-img-container"><img src="images/certificates/cert_ai_presentations.jpg" alt="AI Presentations" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-gold">Golden Ticket</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">AI Presentations</h3><p class="cert-issuer">AI Bootcamp (NINU &amp; NIAT)</p></div></div>
+        <div class="cert-card" data-category="gold" data-tilt data-hash="NINU-GT-02-AIS-34E1" data-verification="Verified / Active" data-date="June 2026" data-serial="GT-02 / AI-BOOK"><div class="cert-img-container"><img src="images/certificates/cert_ai_storybooks.jpg" alt="AI Storybooks" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-gold">Golden Ticket</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">Imaginative AI Storybooks</h3><p class="cert-issuer">AI Bootcamp (NINU &amp; NIAT)</p></div></div>
+        <div class="cert-card" data-category="gold" data-tilt data-hash="NINU-GT-03-AVG-77F8" data-verification="Verified / Active" data-date="June 2026" data-serial="GT-03 / AI-GAME"><div class="cert-img-container"><img src="images/certificates/cert_viral_games.jpg" alt="Viral Games" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-gold">Golden Ticket</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">Building Viral Games</h3><p class="cert-issuer">AI Bootcamp (NINU &amp; NIAT)</p></div></div>
+        <div class="cert-card" data-category="gold" data-tilt data-hash="NINU-GT-04-AAV-12A5" data-verification="Verified / Active" data-date="June 2026" data-serial="GT-04 / AI-AVAT"><div class="cert-img-container"><img src="images/certificates/cert_talking_avatars.jpg" alt="Talking Avatars" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-gold">Golden Ticket</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">AI Avatar Talking Videos</h3><p class="cert-issuer">AI Bootcamp (NINU &amp; NIAT)</p></div></div>
+        <div class="cert-card" data-category="gold" data-tilt data-hash="NINU-GT-05-ASC-66D9" data-verification="Verified / Active" data-date="June 2026" data-serial="GT-05 / AI-SONG"><div class="cert-img-container"><img src="images/certificates/cert_song_creation.jpg" alt="Song Creation" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-gold">Golden Ticket</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">AI-Powered Song Creation</h3><p class="cert-issuer">AI Bootcamp (NINU &amp; NIAT)</p></div></div>
+        <div class="cert-card" data-category="gold" data-tilt data-hash="NINU-GT-06-APA-55C1" data-verification="Verified / Active" data-date="June 2026" data-serial="GT-06 / AI-APPS"><div class="cert-img-container"><img src="images/certificates/cert_ai_powered_apps.jpg" alt="AI Apps" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-gold">Golden Ticket</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">AI-Powered Apps</h3><p class="cert-issuer">AI Bootcamp (NINU &amp; NIAT)</p></div></div>
+        <div class="cert-card" data-category="gold" data-tilt data-hash="NINU-GT-07-VAV-89C3" data-verification="Verified / Active" data-date="June 2026" data-serial="GT-07 / AI-VVID"><div class="cert-img-container"><img src="images/certificates/cert_viral_ai_videos.jpg" alt="Viral AI Videos" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-gold">Golden Ticket</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">Ideas Turned Into Viral AI Videos</h3><p class="cert-issuer">AI Bootcamp (NINU &amp; NIAT)</p></div></div>
+      </div>
     </div>
 
-    <!-- Navigation -->
-    <div class="nav-container glass">
-        <nav class="container">
-            <div class="logo hacker-text" data-value="Pratik Thorat">Pratik Thorat</div>
-            <div class="nav-links" id="navLinks">
-                <a href="#home" class="hacker-text" data-value="Home">Home</a>
-                <a href="#about" class="hacker-text" data-value="About">About</a>
-                <a href="#projects" class="hacker-text" data-value="Projects">Projects</a>
-                <a href="#skills" class="hacker-text" data-value="Skills">Skills</a>
-            </div>
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <i class="fas fa-bars"></i>
-            </button>
-        </nav>
+    <!-- Subsection: Workshops & Completions -->
+    <div class="cert-subsection" style="margin-top: 48px;">
+      <h3 class="cert-subsection-title"><i class="fas fa-award text-gradient"></i> Workshops &amp; Completions</h3>
+      <div class="certificates-grid">
+        <div class="cert-card" data-category="completion" data-tilt data-hash="CREO-MCP-WS-07-C218" data-verification="Verified / Active" data-date="June 13, 2026" data-serial="CREO-07 / MCP-WORK"><div class="cert-img-container"><img src="images/certificates/cert_mcp_workshop.jpg" alt="MCP Workshop" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-slate">Workshop</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 13, 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">MCP Chatbot Agents Workshop</h3><p class="cert-issuer">Creozen Ltd (CEO Shrinit Patil)</p></div></div>
+        <div class="cert-card" data-category="completion" data-tilt data-hash="NIAT-BC-COMP-08-N290" data-verification="Verified / Active" data-date="June 8, 2026" data-serial="NIAT-08 / BOOT-COMP"><div class="cert-img-container"><img src="images/certificates/cert_niat_bootcamp.jpg" alt="NIAT Bootcamp" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-slate">Completion</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 8, 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">NIAT AI Bootcamp Completion</h3><p class="cert-issuer">NxtWave (CEO Rahul Attuluri)</p></div></div>
+        <div class="cert-card" data-category="completion" data-tilt data-hash="NIAT-PJ-COMP-09-P38A" data-verification="Verified / Active" data-date="June 21, 2026" data-serial="NIAT-09 / PROJ-COMP"><div class="cert-img-container"><img src="images/certificates/cert_niat_project_submission.jpg" alt="NIAT Project Submission" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-slate">Completion</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 21, 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">NIAT AI Bootcamp Project Submission</h3><p class="cert-issuer">NxtWave (CEO Rahul Attuluri)</p></div></div>
+        <div class="cert-card" data-category="completion" data-tilt data-hash="VEDAM-2DGD-10-3C9A" data-verification="Verified / Active" data-date="June 29, 2026" data-serial="VEDAM-10 / 2D-GAME"><div class="cert-img-container"><img src="images/certificates/cert_vedam_2d_game.png" alt="Vedam 2D Game Dev Bootcamp" class="cert-img"><div class="cert-overlay"><span class="cert-zoom-btn"><i class="far fa-eye"></i> View</span></div><span class="cert-badge-floating badge-slate">Participation</span></div><div class="cert-details"><div class="cert-meta-row"><span class="cert-date-badge"><i class="far fa-calendar-alt"></i> June 29, 2026</span><span class="cert-status-badge"><i class="fas fa-check-circle"></i> Verified</span></div><h3 class="cert-title">2D Game Development Bootcamp</h3><p class="cert-issuer">Vedam School of Technology</p></div></div>
+      </div>
     </div>
-
-    <!-- Header Section -->
-    <header id="home">
-        <div class="container">
-            <div class="profile-container" data-tilt>
-                <div class="hacker-hat"></div>
-                <div class="profile-img">
-                    <!-- Fixed profile image with proper fallback -->
-                    <img src="images/profile.jpg?v=1.1.2" alt="Pratik Thorat - Full Stack Developer"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <div class="fallback-icon">
-                        <i class="fas fa-user"></i>
-                    </div>
-                </div>
-            </div>
-            <h1 class="name hacker-text" data-value="Pratik Thorat">Pratik Thorat</h1>
-            <p class="tagline">I build systems, not just websites.</p>
-            <div class="typing-text" id="typingText"></div>
-            
-            <!-- System Status Logs Ticker -->
-            <div class="hud-ticker-container">
-                <span class="ticker-label">[ STATUS LOGS ]</span>
-                <span class="ticker-arrow">▶</span>
-                <div class="ticker-wrapper">
-                    <div class="ticker-content">
-                        <span>SYS_INIT: COMPILING COGNITIVE SHARDS...</span>
-                        <span>AI_CORE: ONLINE - AGENTS ALIGNED...</span>
-                        <span>KERNEL: LINUX Core 6.1 RHEL - SECURED...</span>
-                        <span>PENTEST_MODULE: ACTIVE - PAYLOADS NOMINAL...</span>
-                        <span>GRAPHICS_ENGINE: WebGL THREE.JS - LOADED...</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="social-links" style="margin-top: 30px;">
-                <a href="https://github.com/ipverse1918" target="_blank" rel="noopener noreferrer" title="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.instagram.com/pratik_pt1908?igsh=MTE3cXg1NHU1OXZyMA==" target="_blank"
-                    rel="noopener noreferrer" title="Instagram">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="mailto:ipverse1918@gmail.com" title="Email">
-                    <i class="fas fa-envelope"></i>
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <!-- About Section -->
-    <section id="about">
-        <div class="cyber-grid"></div>
-        <div class="container">
-            <h2 class="section-title">System Profile</h2>
-            
-            <!-- Unified Cyber Dossier Box -->
-            <div class="about-dossier-box spotlight-card">
-                <div class="console-header">
-                    <div class="console-buttons">
-                        <span class="btn-dot close"></span>
-                        <span class="btn-dot minimize"></span>
-                        <span class="btn-dot maximize"></span>
-                    </div>
-                    <div class="console-title hacker-text" data-value="PRATIK_THORAT_IPVERSE.dec">PRATIK_THORAT_IPVERSE.dec</div>
-                    <div class="console-status"><span class="pulse-dot"></span> SECURE SHARD STABLE</div>
-                </div>
-                <div class="console-body">
-                    <div class="console-scanner"></div>
-                    
-                    <div class="dossier-grid">
-                        <!-- Left Part: Biography & Mission -->
-                        <div class="dossier-bio-section">
-                            <div class="console-line"><span class="prompt">pratik_pt1908@sys_core:~$</span> ./decrypt_profile.sh</div>
-                            
-                            <div class="terminal-manifest">
-                                <div class="terminal-banner">
-                                    [ SYSTEM DECRYPT: SUCCESSFUL ]
-                                    <span>======================================================</span>
-                                </div>
-                                
-                                <div class="terminal-meta-grid">
-                                    <div class="meta-item"><span class="meta-label">IDENTITY:</span> <span class="meta-value text-cherry">PRATIK THORAT</span></div>
-                                    <div class="meta-item"><span class="meta-label">ROLE:</span> <span class="meta-value text-cyan">FULL STACK DEVELOPER</span></div>
-                                    <div class="meta-item"><span class="meta-label">KERNEL:</span> <span class="meta-value">RHEL / LINUX Core</span></div>
-                                    <div class="meta-item"><span class="meta-label">STATUS:</span> <span class="meta-value text-green">100% OPERATIONAL</span></div>
-                                    <div class="meta-item" style="grid-column: span 2; margin-top: 5px;"><span class="meta-label">EMPIRE_STATUS:</span> <span class="meta-value text-cherry" style="font-weight: bold; text-shadow: 0 0 8px var(--primary-glow);"><i class="fas fa-crown" style="margin-right: 6px;"></i>BUILDING OWN EMPIRE (IP VERSE)</span></div>
-                                </div>
-                                
-                                <div class="terminal-separator">------------------------------------------------------</div>
-                                
-                                <div class="terminal-section">
-                                    <div class="section-tag">[01 // MISSION STATEMENT]</div>
-                                    <h3 class="manifest-title">Building Fast, Scalable & Beautiful Digital Products</h3>
-                                    <p class="manifest-p">I’m a passionate Full Stack Developer focused on creating modern digital experiences that combine clean design, powerful functionality, and real-world impact. Inspired by the infinite scaling of the cosmos and the precision of astrophysics, I enjoy transforming ambitious ideas into polished products that feel smooth, fast, and intuitive.</p>
-                                </div>
-
-                                <div class="terminal-section">
-                                    <div class="section-tag">[02 // THE EMPIRE // IP VERSE]</div>
-                                    <h3 class="manifest-title" style="color: var(--secondary); text-shadow: 0 0 8px var(--secondary-glow);"><i class="fas fa-satellite-dish" style="margin-right: 8px;"></i>Building Own Empire: IP Verse</h3>
-                                    <p class="manifest-p">Driven by absolute autonomy and technological sovereignty, I am actively building my own digital empire — **IP Verse**. An ecosystem built for next-generation intelligence, scalable architectures, and seamless digital integration.</p>
-                                </div>
-                                
-                                <div class="terminal-section">
-                                    <div class="section-tag">[03 // SYSTEM ARCHITECTURE]</div>
-                                    <p class="manifest-p">My work goes beyond just writing code — I love architecting complete systems, designing engaging interfaces, optimizing performance, and building applications that users genuinely enjoy using. Whether it’s crafting responsive frontends, scalable backend systems, or AI-powered experiences, I’m always driven by innovation and attention to detail.</p>
-                                </div>
-                                
-                                <div class="terminal-section">
-                                    <div class="section-tag">[04 // CONTINUOUS COMPILATION]</div>
-                                    <p class="manifest-p">Just like the universe itself, my stack is constantly expanding. I’m always learning new technologies, tracking deep-space astrophotography, exploring cutting-edge tools, and pushing myself to build smarter, faster, and more efficient software every day.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Part: Capabilities & Sub-systems -->
-                        <div class="dossier-specs-section">
-                            <!-- What I Bring -->
-                            <div class="dossier-spec-group">
-                                <div class="spec-group-header">
-                                    <i class="fas fa-microchip cherry-glow"></i>
-                                    <h4>What I Bring</h4>
-                                    <span class="status-badge green">ONLINE</span>
-                                </div>
-                                <ul class="about-list">
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cherry"><i class="fas fa-bolt"></i></span>
-                                        <span><strong>High-performance</strong>, scalable development</span>
-                                    </li>
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cyan"><i class="fas fa-wand-magic-sparkles"></i></span>
-                                        <span>Modern, <strong>pixel-perfect</strong> UI/UX experiences</span>
-                                    </li>
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cherry"><i class="fas fa-shield-halved"></i></span>
-                                        <span><strong>Secure architecture</strong> & clean coding practices</span>
-                                    </li>
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cyan"><i class="fas fa-network-wired"></i></span>
-                                        <span><strong>CI/CD pipelines</strong> & cloud-native deployments</span>
-                                    </li>
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cherry"><i class="fas fa-brain"></i></span>
-                                        <span><strong>AI integration</strong> & automation-focused solutions</span>
-                                    </li>
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cyan"><i class="fas fa-terminal"></i></span>
-                                        <span>Strong passion for <strong>problem-solving</strong> & innovation</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <!-- Beyond Coding -->
-                            <div class="dossier-spec-group" style="margin-top: 35px;">
-                                <div class="spec-group-header">
-                                    <i class="fas fa-user-astronaut cyan-glow"></i>
-                                    <h4>Beyond Coding</h4>
-                                    <span class="status-badge purple">SUB-SYSTEMS</span>
-                                </div>
-                                <ul class="about-list">
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cyan"><i class="fas fa-chess-knight"></i></span>
-                                        <span>Playing <strong>chess</strong> & improving strategic thinking</span>
-                                    </li>
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cherry"><i class="fas fa-user-astronaut"></i></span>
-                                        <span>Studying <strong>Cosmology & Astronomy</strong> – exploring astrophysics and deep space wonders</span>
-                                    </li>
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cyan"><i class="fab fa-linux"></i></span>
-                                        <span>Exploring <strong>Linux</strong> & the Red Hat ecosystem</span>
-                                    </li>
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cherry"><i class="fas fa-circle-play"></i></span>
-                                        <span>Watching <strong>anime</strong> and discovering creative storytelling</span>
-                                    </li>
-                                    <li class="about-list-item">
-                                        <span class="fa-icon cyan"><i class="fas fa-meteor"></i></span>
-                                        <span>Tracking <strong>meteor showers & space events</strong> – finding inspiration in the cosmos</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="terminal-footer-status" style="margin-top: 40px;">
-                        <span class="footer-badge"><i class="fas fa-lock"></i> AES-256 SECURED SHARED IPVERSE</span>
-                        <span class="footer-badge"><i class="fas fa-network-wired"></i> PORT 8000</span>
-                        <span class="footer-badge"><i class="fas fa-satellite"></i> COGNITIVE STACKS: ALIGNED</span>
-                    </div>
-
-                    <div class="console-line" style="margin-top: 25px; margin-bottom: 0;"><span class="prompt">pratik_pt1908@sys_core:~$</span> <span class="typing-cursor">█</span></div>
-                </div>
-            </div>
-
-            <!-- Inspirational Quote -->
-            <div class="about-quote-container">
-                <p class="about-quote">“Great products are built where technology, creativity, and curiosity come together.”</p>
-                <div class="quote-tech-hud">
-                    <span class="hud-line-left"></span>
-                    <i class="fas fa-crosshairs"></i>
-                    <span class="hud-line-right"></span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="projects" id="projects">
-        <div class="container">
-            <h2 class="section-title">What I've Built</h2>
-            <div
-                style="text-align: center; max-width: 800px; margin: 0 auto 40px auto; padding: 15px; background: rgba(255, 59, 59, 0.1); border-left: 4px solid var(--primary); border-radius: 4px;">
-                <p style="margin: 0; color: #ccc; font-size: 0.95rem;">
-                    <i class="fas fa-info-circle" style="color: var(--primary); margin-right: 8px;"></i>
-                    <strong>Note:</strong> These are simplified <span style="color: var(--primary);">interactive
-                        demos</span> designed for this portfolio.
-                    The real-world production versions include backend integration, authentication, and advanced
-                    features.
-                </p>
-            </div>
-
-            <div class="projects-grid">
-                <!-- Project: SMS Payload System (Flagship Edition) -->
-                <div class="project-card premium-project spotlight-card" data-category="web" data-tilt>
-                    <div class="project-img">
-                        <img src="images/sms_logo.png" alt="SMS Payload System" onerror="this.src='images/profile.jpg';">
-                        <div class="project-scanner-bar"></div>
-                        <span class="project-tag-floating">[ FLAGSHIP MODULE ]</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header-row">
-                            <h3 class="project-title">SMS Payload System v5.0</h3>
-                            <span class="status-badge green">STABLE</span>
-                        </div>
-                        <div class="tech-stack">
-                            <span class="tech-badge"><i class="fab fa-python"></i> Python / Flask</span>
-                            <span class="tech-badge"><i class="fas fa-tower-broadcast"></i> SSE Streaming</span>
-                            <span class="tech-badge"><i class="fas fa-terminal"></i> Matrix Terminal</span>
-                            <span class="tech-badge"><i class="fas fa-user-secret"></i> Exploit Testing</span>
-                        </div>
-                        <p class="project-desc">An advanced, high-performance security utility for testing SMS routing layers. Equipped with real-time SSE event logging, customized dynamic payload constructs, and a fully interactive, reactive retro-hacker terminal console.</p>
-                        
-                        <div class="project-specs-grid">
-                            <div class="spec-item"><span class="spec-label">ENCRYPTION SHARDS</span><span class="spec-val">ACTIVE (4/4)</span></div>
-                            <div class="spec-item"><span class="spec-label">ESTIMATED LATENCY</span><span class="spec-val text-green">24ms</span></div>
-                            <div class="spec-item"><span class="spec-label">INTEGRITY LAYER</span><span class="spec-val">99.98% SUCCESS</span></div>
-                            <div class="spec-item"><span class="spec-label">LICENSE CERT</span><span class="spec-val">RED-HAT Core</span></div>
-                        </div>
-
-                        <div class="project-links">
-                            <a href="https://sms-payload-system.onrender.com" class="project-link demo-link magnetic" target="_blank"><i class="fas fa-play"></i> EXECUTE LIVE</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project: IP Prime (AI Desktop OS Flagship) -->
-                <div class="project-card premium-project spotlight-card" data-category="ai" data-tilt>
-                    <div class="project-img">
-                        <img src="images/voice_assistant.png" alt="IP Prime" onerror="this.src='images/profile.jpg';">
-                        <div class="project-scanner-bar"></div>
-                        <span class="project-tag-floating">[ OS CORE PARTNER ]</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header-row">
-                            <h3 class="project-title">IP Prime // AI Desktop</h3>
-                            <span class="status-badge green">ACTIVE</span>
-                        </div>
-                        <div class="tech-stack">
-                            <span class="tech-badge"><i class="fab fa-python"></i> Python / PyQt6</span>
-                            <span class="tech-badge"><i class="fas fa-microphone"></i> Voice UI & ASR</span>
-                            <span class="tech-badge"><i class="fas fa-desktop"></i> Screen Vision AI</span>
-                            <span class="tech-badge"><i class="fab fa-redhat"></i> RHEL Systems Controller</span>
-                        </div>
-                        <p class="project-desc">A masterpiece personal AI desktop partner envisioned, engineered, and hand-coded entirely by me from the ground up. IP Prime is a real-time, voice-driven powerhouse running locally to bridge human intent with operating system execution. Equipped with active screen-vision capture, parallel multi-agent swarms, Playwright browser automation (Camoufox), and a secure self-healing file compiler synced with a local markdown Knowledge Vault.</p>
-                        
-                        <div class="project-specs-grid">
-                            <div class="spec-item"><span class="spec-label">SOLE ARCHITECT</span><span class="spec-val">PRATIK THORAT</span></div>
-                            <div class="spec-item"><span class="spec-label">COGNITIVE ORB</span><span class="spec-val">GEMINI GENAI CLIENT</span></div>
-                            <div class="spec-item"><span class="spec-label">AUTONOMY SCALE</span><span class="spec-val">MULTI-AGENT SWARM</span></div>
-                            <div class="spec-item"><span class="spec-label">HUD INTERFACE</span><span class="spec-val">PYQT6 GLASSMORPHIC</span></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project: Ches AI (Strategic Battleground) -->
-                <div class="project-card premium-project spotlight-card" data-category="ai" data-tilt>
-                    <div class="project-img">
-                        <img src="images/neonverse.png" alt="Ches AI" onerror="this.src='images/profile.jpg';">
-                        <div class="project-scanner-bar"></div>
-                        <span class="project-tag-floating">[ NEURAL BATTLEGROUND ]</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-header-row">
-                            <h3 class="project-title">Ches AI // Neural Engine</h3>
-                            <span class="status-badge green">ACTIVE</span>
-                        </div>
-                        <div class="tech-stack">
-                            <span class="tech-badge"><i class="fab fa-js"></i> JS / Canvas</span>
-                            <span class="tech-badge"><i class="fas fa-brain"></i> Stockfish Engine</span>
-                            <span class="tech-badge"><i class="fas fa-microchip"></i> Alpha-Beta Pruning</span>
-                            <span class="tech-badge"><i class="fas fa-chess"></i> Strategic UI</span>
-                        </div>
-                        <p class="project-desc">A highly responsive, custom-themed digital chess environment equipped with stockfish intelligence, opening book heuristics, real-time board evaluations, and a gorgeous reactive cyberpunk neon visual matrix board.</p>
-                        
-                        <div class="project-specs-grid">
-                            <div class="spec-item"><span class="spec-label">EVALUATION SPEED</span><span class="spec-val">1.2M NODES/S</span></div>
-                            <div class="spec-item"><span class="spec-label">AI RATING</span><span class="spec-val text-green">2800+ ELO CAPABLE</span></div>
-                            <div class="spec-item"><span class="spec-label">BOARD LAYOUT</span><span class="spec-val">OBSIDIAN NEON</span></div>
-                            <div class="spec-item"><span class="spec-label">INTERACTION ENGINE</span><span class="spec-val">CANVAS / WebGL</span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <div class="container">
-            <h2 class="section-title">My Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-laptop-code"></i></div>
-                    <h3 class="skill-title">Web Development</h3>
-                    <p>Building scalable, interactive websites and premium modern web apps.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-paint-brush"></i></div>
-                    <h3 class="skill-title">Frontend UI/UX</h3>
-                    <p>Crafting gorgeous, responsive user interfaces with premium transitions.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-server"></i></div>
-                    <h3 class="skill-title">Backend Logic</h3>
-                    <p>Building robust, scalable server side systems with Node.js, Next.js & Python.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-brain"></i></div>
-                    <h3 class="skill-title">Artificial Intelligence</h3>
-                    <p>Custom LLM integrations, autonomous agent architectures, and intelligence tooling.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-microchip"></i></div>
-                    <h3 class="skill-title">Machine & Deep Learning</h3>
-                    <p>Training and deploying neural networks, computer vision, and predictive data modeling.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-user-secret"></i></div>
-                    <h3 class="skill-title">Cybersecurity & Red Teaming</h3>
-                    <p>Penetration testing, vulnerability research, and creating custom exploit payloads.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fab fa-redhat"></i></div>
-                    <h3 class="skill-title">Red Hat & Linux Admin</h3>
-                    <p>Complete systems administration, advanced scripting, security audits, and deployment.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-cloud"></i></div>
-                    <h3 class="skill-title">Cloud & DevOps</h3>
-                    <p>CI/CD automation, docker containment, secure hosting, and infrastructure management.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-cube"></i></div>
-                    <h3 class="skill-title">Immersive Web</h3>
-                    <p>High-performance 3D WebGL experiences using Three.js and GSAP engines.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-microphone-lines"></i></div>
-                    <h3 class="skill-title">Voice AI</h3>
-                    <p>Speech pipelines, transcription, and real-time audio systems (LiveKit / OpenAI).</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-terminal"></i></div>
-                    <h3 class="skill-title">Real-time Streaming</h3>
-                    <p>Server-Sent Events (SSE), event-driven logs, WebSockets, and real-time data feeds.</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon"><i class="fas fa-database"></i></div>
-                    <h3 class="skill-title">Database Architecture</h3>
-                    <p>Custom schema modeling, performance tuning, and secure data layers (SQL, NoSQL, Redis).</p>
-                </div>
-            </div>
-
-            <!-- Progress Bars -->
-            <div class="progress-bars">
-                <div class="progress-item">
-                    <div class="progress-info"><span>HTML/CSS & UI Design</span><span>95%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="95"></div>
-                    </div>
-                </div>
-                <div class="progress-item">
-                    <div class="progress-info"><span>JavaScript / TypeScript</span><span>92%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="92"></div>
-                    </div>
-                </div>
-                <div class="progress-item">
-                    <div class="progress-info"><span>React & Next.js</span><span>88%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="88"></div>
-                    </div>
-                </div>
-                <div class="progress-item">
-                    <div class="progress-info"><span>Python & Artificial Intelligence</span><span>90%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="90"></div>
-                    </div>
-                </div>
-                <div class="progress-item">
-                    <div class="progress-info"><span>Machine & Deep Learning (ML)</span><span>88%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="88"></div>
-                    </div>
-                </div>
-                <div class="progress-item">
-                    <div class="progress-info"><span>Cybersecurity & Pentesting</span><span>86%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="86"></div>
-                    </div>
-                </div>
-                <div class="progress-item">
-                    <div class="progress-info"><span>Red Hat Enterprise Linux (RHEL)</span><span>87%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="87"></div>
-                    </div>
-                </div>
-                <div class="progress-item">
-                    <div class="progress-info"><span>Node.js / Express</span><span>85%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="85"></div>
-                    </div>
-                </div>
-                <div class="progress-item">
-                    <div class="progress-info"><span>Three.js & 3D WebGL</span><span>75%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="75"></div>
-                    </div>
-                </div>
-                <div class="progress-item">
-                    <div class="progress-info"><span>Databases & Redis Caching</span><span>85%</span></div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" data-width="85"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Pratik Thorat</h3>
-                    <p>Just a guy who is obsessed with code and creating.</p>
-                </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <div class="footer-links">
-                        <a href="#home">Home</a>
-                        <a href="#about">About</a>
-                        <a href="#projects">Projects</a>
-                        <a href="#skills">Skills</a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h3>Connect</h3>
-                    <div class="footer-links">
-                        <a href="https://github.com/ipverse1918" target="_blank">GitHub</a>
-                        <a href="https://www.instagram.com/pratik_pt1908?igsh=MTE3cXg1NHU1OXZyMA=="
-                            target="_blank">Instagram</a>
-                        <a href="mailto:ipverse1918@gmail.com">Email</a>
-                    </div>
-                </div>
-            </div>
-            <p class="footer-text">© 2025 Pratik Thorat. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">
-        <i class="fas fa-arrow-up"></i>
+  </div>
+</section>
+<div class="cert-modal" id="certModal">
+  <span class="cert-close" id="certClose">&times;</span>
+  <div class="cert-modal-wrapper">
+    <div class="cert-modal-body"><img class="cert-modal-content" id="certModalImg" alt="Certificate"></div>
+    <div class="cert-modal-sidebar">
+      <div class="sidebar-header"><i class="fas fa-certificate text-gold"></i><h4>Credential Verification</h4></div>
+      <div class="sidebar-info">
+        <div class="info-block"><span class="info-label">Credential Name</span><span class="info-val" id="modalCertTitle">-</span></div>
+        <div class="info-block"><span class="info-label">Issuing Body</span><span class="info-val" id="modalCertIssuer">-</span></div>
+        <div class="info-block"><span class="info-label">Credential ID</span><span class="info-val" id="modalCertSerial">-</span></div>
+        <div class="info-block"><span class="info-label">Verification Hash</span><span class="info-val text-hash" id="modalCertHash">-</span></div>
+        <div class="info-block"><span class="info-label">Issue Date</span><span class="info-val" id="modalCertDate">-</span></div>
+        <div class="info-block"><span class="info-label">Status</span><span class="info-val text-status-verified" id="modalCertVerification">-</span></div>
+      </div>
+      <div class="sidebar-footer"><span class="footer-badge"><i class="fas fa-shield-alt"></i> Authenticity Verified</span></div>
     </div>
-
-    <!-- Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-    <!-- Custom JS -->
-    <script src="js/script.js?v=1.1.2"></script>
+  </div>
+</div>
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section"><h3>Pratik Thorat</h3><p>Just a guy obsessed with code and creating.</p></div>
+      <div class="footer-section"><h3>Quick Links</h3><div class="footer-links"><a href="#home">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a></div></div>
+      <div class="footer-section"><h3>Connect</h3><div class="footer-links"><a href="https://github.com/ipverse1918" target="_blank">GitHub</a><a href="https://www.instagram.com/pratik_pt1908" target="_blank">Instagram</a><a href="mailto:ipverse1918@gmail.com">Email</a></div></div>
+    </div>
+    <p class="footer-text">&copy; 2025 Pratik Thorat &middot; IP Verse. Crafted with passion &amp; precision.</p>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+<script type="module" src="js/script.js?v=1.1.2"></script>
 </body>
-
 </html>
