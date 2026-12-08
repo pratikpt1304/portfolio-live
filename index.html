@@ -7,44 +7,43 @@
   <meta name="description" content="Pratik Thorat — Full Stack Developer and AI Engineer building fast, scalable products and autonomous AI systems.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=4.0.0">
+  <link rel="stylesheet" href="css/style.css?v=5.0.0">
   <link rel="icon" type="image/jpg" href="images/profile.jpg">
 </head>
 <body>
-  <!-- Ambient Liquid Refraction Backdrop -->
-  <div class="liquid-backdrop" aria-hidden="true">
-    <span class="liquid-orb orb-1"></span>
-    <span class="liquid-orb orb-2"></span>
-    <span class="liquid-orb orb-3"></span>
-  </div>
-
   <!-- Toast Notification -->
   <div class="notification" id="notification" role="status" aria-live="polite"></div>
 
-  <!-- Apple-style Frosted Glass Navigation -->
+  <!-- Editorial Top Navigation -->
   <header class="nav-container" id="navbar">
     <nav class="container nav-inner" aria-label="Primary">
-      <a href="#home" class="logo" aria-label="Pratik Thorat Home">
-        <span class="logo-mark">PT</span>
-        <span class="logo-name">Pratik Thorat</span>
-      </a>
-
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Overview</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Expertise</a>
-        <a href="#certificates">Credentials</a>
-        <a href="#contact">Connect</a>
+      <div class="nav-left">
+        <a href="#home" class="logo" aria-label="Pratik Thorat Home">
+          <span class="logo-mark">PT</span>
+          <span class="logo-name">Pratik Thorat</span>
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">Story</a>
+          <a href="#projects">Work</a>
+          <a href="#skills">Expertise</a>
+          <a href="#certificates">Credentials</a>
+          <a href="#contact">Contact</a>
+        </div>
       </div>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Switch appearance">
+        <div class="local-time-pill" id="localTimePill" title="Local Time (IST)">
+          <span class="status-dot"></span>
+          <span id="localTimeText">Local time</span>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Switch light / dark mode">
           <i class="fas fa-moon"></i>
         </button>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span>Menu</span>
           <i class="fas fa-bars"></i>
         </button>
       </div>
@@ -52,711 +51,713 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Editorial Split Hero -->
     <section class="hero" id="home">
-      <div class="container hero-inner">
-        <div class="hero-status reveal">
-          <span class="status-dot"></span>
-          <span>Available for select work &amp; collaboration</span>
-        </div>
-
-        <div class="profile-wrap reveal">
-          <img src="images/profile.jpg?v=2.0.0" alt="Pratik Thorat" class="profile-photo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div class="fallback-icon"><i class="fas fa-user"></i></div>
-        </div>
-
-        <p class="hero-eyebrow reveal">Full Stack Developer &amp; AI Engineer</p>
-        <h1 class="hero-title reveal">Pratik Thorat.</h1>
-        <p class="hero-subtitle reveal">
-          Building fast, scalable, and thoughtfully engineered digital products.
-        </p>
-
-        <div class="hero-cta reveal">
-          <a href="#projects" class="btn btn-primary">Explore Projects</a>
-          <a href="/Pratik_Thorat_Resume.pdf" class="btn btn-link" download><i class="fas fa-file-arrow-down"></i> Download Resume</a>
-          <a href="#about" class="btn btn-link">About me <i class="fas fa-chevron-right"></i></a>
-        </div>
-
-        <div class="hero-metrics reveal">
-          <div class="metric-item">
-            <span class="metric-value">102+</span>
-            <span class="metric-label">Projects Built</span>
-          </div>
-          <div class="metric-divider" aria-hidden="true"></div>
-          <div class="metric-item">
-            <span class="metric-value">5</span>
-            <span class="metric-label">Verified Credentials</span>
-          </div>
-          <div class="metric-divider" aria-hidden="true"></div>
-          <div class="metric-item">
-            <span class="metric-value">&infin;</span>
-            <span class="metric-label">Continuous Learning</span>
-          </div>
-        </div>
-
-        <div class="hero-socials reveal">
-          <a href="https://www.linkedin.com/in/pratikpt1304" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://github.com/pratikpt1304" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.instagram.com/pratik_pt1304/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="mailto:thoratpratik2323@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section (Apple Bento Grid) -->
-    <section class="section section-alt" id="about">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">About</span>
-          <h2 class="section-title">Designed with precision.<br>Engineered for scale.</h2>
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <div class="hero-eyebrow-pill">
+              <span class="status-dot"></span>
+              <span>AI &amp; ML Engineer &middot; Full Stack Developer</span>
+            </div>
+
+            <h1 class="hero-title">
+              Hi, I&rsquo;m Pratik.<br>
+              <span class="hero-title-muted">I build</span>
+              <span class="role-flipper" id="roleFlipper">
+                <span class="role-text">Autonomous AI.</span>
+              </span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Integrated M.Tech (AI &amp; ML) student at Sanjivani University crafting fast, scalable web platforms, multi-agent systems, and thoughtful interfaces.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-solid">
+                <span>See my work</span>
+                <span class="btn-arrow"><i class="fas fa-arrow-right"></i></span>
+              </a>
+              <a href="/Pratik_Thorat_Resume.pdf" class="btn btn-outline" download>
+                <i class="fas fa-file-arrow-down"></i>
+                <span>Download Resume</span>
+              </a>
+              <a href="mailto:thoratpratik2323@gmail.com?subject=Portfolio%20Inquiry" class="btn btn-outline">
+                <span>Hire me</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-portrait-col reveal">
+            <div class="portrait-card">
+              <img src="images/profile.jpg?v=2.0.0" alt="Pratik Thorat" class="portrait-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+              <div class="fallback-icon"><i class="fas fa-user"></i></div>
+              <div class="portrait-caption">
+                <span class="mono-label">PRATIK THORAT</span>
+                <span class="portrait-loc">Kopargaon, India</span>
+              </div>
+            </div>
+            <div class="hero-socials">
+              <a href="https://www.linkedin.com/in/pratikpt1304" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/pratikpt1304" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="https://www.instagram.com/pratik_pt1304/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="mailto:thoratpratik2323@gmail.com?subject=Portfolio%20Inquiry" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card bento-bio reveal">
-            <span class="card-kicker">Philosophy</span>
-            <h3>Where technology, creativity, and curiosity converge.</h3>
-            <p>I'm a Full Stack Developer and AI Engineer focused on creating modern digital experiences that pair restrained, intuitive interfaces with resilient backend architectures.</p>
-            <p>Inspired by the cosmos and the precision of astrophysics, I turn ambitious concepts into fast, reliable products — focusing on next-generation intelligence and autonomous systems.</p>
-            <blockquote class="editorial-quote">
-              &ldquo;Great products are built where technology, creativity, and curiosity come together.&rdquo;
-            </blockquote>
-          </article>
-
-          <aside class="bento-card bento-specs reveal">
-            <span class="card-kicker">Profile</span>
-            <div class="spec-list">
-              <div class="spec-row"><span class="spec-label">Name</span><span class="spec-val">Pratik Thorat</span></div>
-              <div class="spec-row"><span class="spec-label">Role</span><span class="spec-val">Full Stack &amp; AI Engineer</span></div>
-              <div class="spec-row"><span class="spec-label">Core Stack</span><span class="spec-val">Python, JS, React, Linux</span></div>
-              <div class="spec-row"><span class="spec-label">Location</span><span class="spec-val">Kopargaon, India</span></div>
-              <div class="spec-row"><span class="spec-label">Availability</span><span class="spec-val spec-status"><span class="status-dot"></span>Open to Work</span></div>
-              <div class="spec-row"><span class="spec-label">Focus</span><span class="spec-val">AI &amp; Full Stack</span></div>
-            </div>
-          </aside>
-
-          <div class="bento-card bento-pillars reveal">
-            <span class="card-kicker">Capabilities</span>
-            <div class="pillars-grid">
-              <div class="pillar-item">
-                <i class="fas fa-bolt"></i>
-                <div>
-                  <h4>High Performance</h4>
-                  <p>Low-latency, scalable web &amp; system architectures.</p>
-                </div>
-              </div>
-              <div class="pillar-item">
-                <i class="fas fa-layer-group"></i>
-                <div>
-                  <h4>Crafted UI / UX</h4>
-                  <p>Pixel-accurate interfaces with fluid motion.</p>
-                </div>
-              </div>
-              <div class="pillar-item">
-                <i class="fas fa-brain"></i>
-                <div>
-                  <h4>Autonomous AI</h4>
-                  <p>Multi-agent orchestration &amp; LLM pipelines.</p>
-                </div>
-              </div>
-              <div class="pillar-item">
-                <i class="fas fa-shield-halved"></i>
-                <div>
-                  <h4>Secure by Design</h4>
-                  <p>Clean code, CI/CD, and cloud-native deployments.</p>
-                </div>
-              </div>
-              <div class="pillar-item">
-                <i class="fas fa-microphone-lines"></i>
-                <div>
-                  <h4>Voice &amp; Streaming</h4>
-                  <p>Real-time speech AI and event-driven systems.</p>
-                </div>
-              </div>
-              <div class="pillar-item">
-                <i class="fas fa-code-branch"></i>
-                <div>
-                  <h4>End-to-End Delivery</h4>
-                  <p>From architecture design to production rollout.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bento-card bento-interests reveal">
-            <span class="card-kicker">Beyond Code</span>
-            <h4>Curiosities that fuel the craft.</h4>
-            <div class="interest-tags">
-              <span class="interest-pill"><i class="fas fa-chess-knight"></i> Chess</span>
-              <span class="interest-pill"><i class="fas fa-user-astronaut"></i> Cosmology</span>
-              <span class="interest-pill"><i class="fab fa-linux"></i> Linux</span>
-              <span class="interest-pill"><i class="fas fa-meteor"></i> Astronomy</span>
-              <span class="interest-pill"><i class="fas fa-satellite"></i> Space</span>
-            </div>
-          </div>
-
-          <div class="bento-card bento-highlights reveal">
-            <span class="card-kicker">Education, Awards &amp; Hackathons</span>
-            <div class="highlights-grid">
-              <div class="highlight-item">
-                <span class="highlight-badge"><i class="fas fa-graduation-cap"></i> Education</span>
-                <h4>Integrated M.Tech (AI &amp; ML)</h4>
-                <p>Sanjivani College of Engineering, Kopargaon (2026 &ndash; 2031)</p>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-badge"><i class="fas fa-trophy"></i> 1st Place &middot; ₹10,000 Prize</span>
-                <h4>CodeSprint AI Bootcamp</h4>
-                <p>1st Place in AI Voice Assistant Builders Competition by Vedam School of Technology</p>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-badge"><i class="fas fa-award"></i> Best Novelty Award</span>
-                <h4>Innovation Sprint 2026</h4>
-                <p>6-hour hackathon by SOET &amp; IIC at Sanjivani University</p>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-badge"><i class="fas fa-microphone"></i> Best Presentation</span>
-                <h4>EUREKA Pitching Competition</h4>
-                <p>E-Cell IIT Bombay National Entrepreneurship Challenge 2026 (Team Inno8)</p>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-badge"><i class="fas fa-shield-halved"></i> 4th / 176 Teams</span>
-                <h4>BLOCKHACK 2026</h4>
-                <p>Built DomainGuard multi-sig registry with Team SWAP (IEEE Blockchain &amp; CSBC)</p>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-badge"><i class="fas fa-bolt"></i> Participation</span>
-                <h4>AI-THON 2.0</h4>
-                <p>Built LalPari Live MSRTC crowd prediction &amp; tracking with Team Pinnacle</p>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-badge"><i class="fas fa-code"></i> Participation</span>
-                <h4>Smart Kopargaon (SHK-2K26)</h4>
-                <p>Certificate of Appreciation with Team FinGuard at Sanjivani University</p>
-              </div>
-              <div class="highlight-item">
-                <span class="highlight-badge"><i class="fas fa-sparkles"></i> Competitions</span>
-                <h4>DATA QUEST &amp; GSA 2026</h4>
-                <p>DSC DATA QUEST 2026 &amp; Google Student Ambassador Gemini Challenge</p>
-              </div>
-            </div>
-          </div>
+        <div class="hero-status-bar reveal">
+          <div class="status-bar-item"><span class="mono-label">STATUS</span><strong>Open to Work &amp; Collaborations</strong></div>
+          <div class="status-bar-item"><span class="mono-label">OUTPUT</span><strong>102+ Projects &middot; 21 Featured</strong></div>
+          <div class="status-bar-item"><span class="mono-label">CREDENTIALS</span><strong>5 Verified &middot; 4+ Hackathon Wins</strong></div>
+          <div class="status-bar-item status-scroll"><a href="#projects" class="mono-label">SCROLL TO EXPLORE &darr;</a></div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Work / Stacked 3D Device Showcase -->
     <section class="section" id="projects">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">Selected Work</span>
-          <h2 class="section-title">What I've Built.</h2>
-          <p class="section-subtitle">Interactive demos and open-source systems. Production builds include full backend, auth, and telemetry.</p>
+        <div class="work-header reveal">
+          <div>
+            <span class="mono-label accent-label">SELECTED WORK &middot; 01 / 21</span>
+            <h2 class="section-title">Crafted systems &amp;<br><span class="title-muted">shipped products.</span></h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (21)</button>
+            <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Agents (9)</button>
+            <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Platforms (12)</button>
+          </div>
         </div>
 
-        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects</button>
-          <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Agents</button>
-          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Platforms</button>
+        <div class="stack-deck">
+          <!-- 01 -->
+          <article class="stack-card" data-category="ai" style="--i: 0;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">01 &middot; AI RUNTIME</span><span class="status-pill active">Active</span></div>
+                <h3 class="stack-title">Project Brain v2</h3>
+                <p class="stack-role">AI-Native Engineering Runtime</p>
+                <p class="stack-desc">Eliminates repeated codebase analysis with persistent architectural memory, graph-based retrieval, and deterministic workflows &mdash; drastically reducing token consumption.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">AI Runtime</span>
+                  <span class="tag-pill">Knowledge Graph</span>
+                  <span class="tag-pill">Python</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://github.com/pratikpt1304/Project-Brain-v2" class="btn btn-solid-sm" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/project_brain_v2.png" alt="Project Brain v2" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="stack-card flip" data-category="ai" style="--i: 1;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">02 &middot; DEEP RESEARCH</span><span class="status-pill active">Active</span></div>
+                <h3 class="stack-title">OmniResearch AI</h3>
+                <p class="stack-role">Autonomous Multi-Agent Research Platform</p>
+                <p class="stack-desc">Runs concurrent scraper agents across web and local documents, cross-references facts to eliminate hallucinations, and outputs 2,000+ word cited reports with mind-maps.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">FastAPI</span>
+                  <span class="tag-pill">Multi-Agent</span>
+                  <span class="tag-pill">Mermaid.js</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://github.com/pratikpt1304/omniresearch-ai" class="btn btn-solid-sm" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/omniresearch_ai.png" alt="OmniResearch AI" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="stack-card" data-category="ai" style="--i: 2;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">03 &middot; GRAPH AI</span><span class="status-pill active">Active</span></div>
+                <h3 class="stack-title">OmniTrace</h3>
+                <p class="stack-role">Graph-Based Fraud Investigator</p>
+                <p class="stack-desc">Built on FalkorDB to trace sanctions exposure, laundering rings, and Sybil account clusters through sub-millisecond multi-hop graph queries.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">FalkorDB</span>
+                  <span class="tag-pill">Graph AI</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://github.com/pratikpt1304/OmniTrace" class="btn btn-solid-sm" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/omnitrace.svg" alt="OmniTrace Graph Fraud Investigator" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="stack-card flip" data-category="ai" style="--i: 3;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">04 &middot; VOICE AI</span><span class="status-pill active">Active</span></div>
+                <h3 class="stack-title">S.A.T.U.R.D.A.Y</h3>
+                <p class="stack-role">Personal Voice AI Assistant</p>
+                <p class="stack-desc">Cross-platform voice AI powered by Gemini Live API with real-time audio, 8-layer persistent RAG memory, and deep integrations across Notion, Drive, and Gmail.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">Gemini Live</span>
+                  <span class="tag-pill">RAG Memory</span>
+                </div>
+                <div class="stack-actions">
+                  <span class="action-muted"><i class="fas fa-lock"></i> Private Repository</span>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/saturday.png" alt="S.A.T.U.R.D.A.Y Personal AI" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="stack-card" data-category="ai" style="--i: 4;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">05 &middot; SYSTEMS &amp; AI</span><span class="status-pill active">Active</span></div>
+                <h3 class="stack-title">Codemaker Agent</h3>
+                <p class="stack-role">Autonomous Rust &amp; React Coding Agent</p>
+                <p class="stack-desc">Autonomous AI developer assistant featuring native AST code synthesis, tool-calling execution loops, a React 3D Neural Vortex dashboard, and real-time telemetry HUD.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">Rust</span>
+                  <span class="tag-pill">React</span>
+                  <span class="tag-pill">Tauri</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://github.com/pratikpt1304/IP-Codemaker-Agent-ip_agent_001" class="btn btn-solid-sm" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/ip_codemaker_agent.png" alt="Codemaker Agent" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06 -->
+          <article class="stack-card flip" data-category="ai" style="--i: 5;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">06 &middot; DESKTOP AI</span><span class="status-pill active">Active</span></div>
+                <h3 class="stack-title">Vexa</h3>
+                <p class="stack-role">Multi-Modal Neural Desktop Workspace</p>
+                <p class="stack-desc">Open-source virtual assistant workspace with multi-LLM routing (NVIDIA NIM, Claude 3.5, GPT-4o, DeepSeek R1), real-time speech-to-text, and repository indexing.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">FastAPI</span>
+                  <span class="tag-pill">WebSockets</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://github.com/pratikpt1304/IP-Vexa" class="btn btn-solid-sm" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/ip_vexa.png" alt="Vexa" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 07 -->
+          <article class="stack-card" data-category="ai" style="--i: 6;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">07 &middot; OS SHELL</span><span class="status-pill active">Active</span></div>
+                <h3 class="stack-title">Prime OS</h3>
+                <p class="stack-role">Autonomous Trilingual AI Desktop Shell</p>
+                <p class="stack-desc">Voice-driven AI desktop shell featuring a PyQt6 glassmorphic HUD, 8-layer memory brain, trilingual workforce (ar-AE / en-US / hi-IN), and a 12-agent command swarm.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">PyQt6</span>
+                  <span class="tag-pill">Google GenAI</span>
+                  <span class="tag-pill">Multi-Agent</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://github.com/pratikpt1304/IP-Prime" class="btn btn-solid-sm" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/ip_prime_os.png" alt="Prime OS" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08 -->
+          <article class="stack-card flip" data-category="web" style="--i: 7;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">08 &middot; VOICE AI · LIVE</span><span class="status-pill active">Active</span></div>
+                <h3 class="stack-title">VoxFlow</h3>
+                <p class="stack-role">AI Voice Calling Simulator</p>
+                <p class="stack-desc">Interactive sales &amp; support training simulator powered by Gemini Live API, featuring low-latency voice streaming, dynamic customer personalities, and call audit playbacks.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">Gemini Live API</span>
+                  <span class="tag-pill">React</span>
+                  <span class="tag-pill">TailwindCSS</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://ip-voxflow.netlify.app/" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/IP-VoxFlow" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/voxflow_shot.png" alt="VoxFlow Voice Calling Simulator" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 09 -->
+          <article class="stack-card" data-category="web" style="--i: 8;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">09 &middot; BLOCKHACK 2026</span><span class="status-pill active">4th / 176</span></div>
+                <h3 class="stack-title">DomainGuard</h3>
+                <p class="stack-role">M-of-N Multi-Sig Domain Registry</p>
+                <p class="stack-desc">Decentralized domain security protocol with 3-of-5 multi-sig consensus, 48h time-lock protection, emergency freeze, and zero superuser backdoors (18/18 Hardhat tests).</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">Solidity</span>
+                  <span class="tag-pill">Multi-Sig</span>
+                  <span class="tag-pill">Firebase</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://domainguard-2k26.web.app" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/DomainGuard" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/domainguard.svg" alt="DomainGuard" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="stack-card flip" data-category="ai" style="--i: 9;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">10 &middot; AI-THON 2.0</span><span class="status-pill active">Live</span></div>
+                <h3 class="stack-title">LalPari Live</h3>
+                <p class="stack-role">MSRTC Bus Tracking &amp; Crowd AI</p>
+                <p class="stack-desc">Real-time bus tracking and predictive crowd occupancy estimation for Maharashtra State Road Transport corridors.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">TypeScript</span>
+                  <span class="tag-pill">Predictive ML</span>
+                  <span class="tag-pill">Firebase</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://lalpari-live.web.app" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/lalpari-live" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/lalpari_live.svg" alt="LalPari Live" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11 -->
+          <article class="stack-card" data-category="web" style="--i: 10;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">11 &middot; PROPTECH · LIVE</span><span class="status-pill stable">Live</span></div>
+                <h3 class="stack-title">Nestro</h3>
+                <p class="stack-role">0% Brokerage AI Student Housing</p>
+                <p class="stack-desc">India&rsquo;s 1st AI-powered, zero-brokerage student housing platform built with React, Firebase, and the NEST AI concierge. Selected for EUREKA 2026.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">React</span>
+                  <span class="tag-pill">Firebase</span>
+                  <span class="tag-pill">NEST AI</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://nestro.web.app/" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/nestro-student-housing" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/nestro.svg" alt="Nestro Student Housing" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12 -->
+          <article class="stack-card flip" data-category="web" style="--i: 11;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">12 &middot; FINTECH PWA · LIVE</span><span class="status-pill active">Live</span></div>
+                <h3 class="stack-title">Kharcha Control</h3>
+                <p class="stack-role">Smart Student Finance &amp; OCR Split</p>
+                <p class="stack-desc">Pocket money manager, bill splitter, and savings planner powered by Google Gemini AI, UPI QR Settle Engine, Bank SMS Parser, and Tesseract OCR.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">Gemini AI</span>
+                  <span class="tag-pill">PWA</span>
+                  <span class="tag-pill">Tesseract OCR</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://kharcha-control.web.app" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/kharcha-control" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/kharcha_control.svg" alt="Kharcha Control" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 13 -->
+          <article class="stack-card" data-category="web" style="--i: 12;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">13 &middot; TELEMETRY · LIVE</span><span class="status-pill active">Live</span></div>
+                <h3 class="stack-title">Global Intel Dashboard</h3>
+                <p class="stack-role">Geopolitical Telemetry &amp; Map UI</p>
+                <p class="stack-desc">Real-time intelligence aggregation platform featuring map-based threat visualization with Leaflet.js, world news ingestion feeds, and live telemetry analytics.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">React</span>
+                  <span class="tag-pill">Leaflet.js</span>
+                  <span class="tag-pill">TailwindCSS</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://ip-globalintel.netlify.app/" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/global-intel-dashboard" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/global_intel_dashboard.png" alt="Global Intel Dashboard" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 14 -->
+          <article class="stack-card flip" data-category="web" style="--i: 13;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">14 &middot; EDTECH AI · LIVE</span><span class="status-pill active">Live</span></div>
+                <h3 class="stack-title">DOAP AI Readiness</h3>
+                <p class="stack-role">Campus Assessment &amp; Coding Hub</p>
+                <p class="stack-desc">Complete student and admin campus assessment, placement preparation portal, and integrated coding workspace.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">TypeScript</span>
+                  <span class="tag-pill">Gemini Tutor</span>
+                  <span class="tag-pill">Coding Hub</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://doap-1304.web.app" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/AI-Readiness-Platform" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/doap_readiness.svg" alt="DOAP AI Readiness Platform" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 15 -->
+          <article class="stack-card" data-category="web" style="--i: 14;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">15 &middot; EDTECH · LIVE</span><span class="status-pill active">Live</span></div>
+                <h3 class="stack-title">DOAP Intelligent Learning</h3>
+                <p class="stack-role">Gemini AI Tutor Ecosystem</p>
+                <p class="stack-desc">Full-stack intelligent learning ecosystem featuring a Google Gemini AI tutor, interactive coding workspace, and real-time cloud sync.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">JavaScript</span>
+                  <span class="tag-pill">Gemini AI</span>
+                  <span class="tag-pill">Cloud Sync</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://doap-1908.web.app" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/doap-intelligent-learning" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/doap_learning.svg" alt="DOAP Intelligent Learning" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 16 -->
+          <article class="stack-card flip" data-category="web" style="--i: 15;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">16 &middot; ARENA · LIVE</span><span class="status-pill active">Live</span></div>
+                <h3 class="stack-title">LogicQ</h3>
+                <p class="stack-role">Daily C Programming Arena</p>
+                <p class="stack-desc">Daily C programming challenge and competitive coding arena built for Bitwise Club with automated judging and live leaderboards.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">TypeScript</span>
+                  <span class="tag-pill">C Programming</span>
+                  <span class="tag-pill">Leaderboard</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://logicq-clanguage.web.app" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/LogicQ" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/logicq.svg" alt="LogicQ C Programming Arena" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 17 -->
+          <article class="stack-card" data-category="web" style="--i: 16;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">17 &middot; PLATFORM · LIVE</span><span class="status-pill stable">Live</span></div>
+                <h3 class="stack-title">Event Pulse</h3>
+                <p class="stack-role">Modern Event Management Platform</p>
+                <p class="stack-desc">Full-stack event management platform for discovering, organizing, and managing campus and tech events with instant RSVP and QR passes.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">JavaScript</span>
+                  <span class="tag-pill">Firebase</span>
+                  <span class="tag-pill">Event Suite</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://eventpulse-su-34a42.web.app" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/Event-Pulse" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/event_pulse.svg" alt="Event Pulse Platform" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 18 -->
+          <article class="stack-card flip" data-category="web" style="--i: 17;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">18 &middot; MULTIPLAYER · LIVE</span><span class="status-pill active">Live</span></div>
+                <h3 class="stack-title">Chess Hub</h3>
+                <p class="stack-role">Real-Time Multiplayer Chess</p>
+                <p class="stack-desc">Interactive multiplayer chess platform featuring automated matchmaking, game lobbies, live match chat, and tactical engine analysis.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">React</span>
+                  <span class="tag-pill">Socket.io</span>
+                  <span class="tag-pill">Node.js</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://ip-chesshub.netlify.app/" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/chess-hub" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/ip_chesshub.png" alt="Chess Hub" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 19 -->
+          <article class="stack-card" data-category="web" style="--i: 18;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">19 &middot; INFRASTRUCTURE · LIVE</span><span class="status-pill stable">Live</span></div>
+                <h3 class="stack-title">API Vault</h3>
+                <p class="stack-role">API Gateway &amp; Key Registry</p>
+                <p class="stack-desc">Central documentation registry and secure API gateway supporting token authentication, key management, telemetry, and live endpoint testing.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">Node.js</span>
+                  <span class="tag-pill">Express</span>
+                  <span class="tag-pill">React</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://ip-api-vault.netlify.app/" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/ip_api_vault.png" alt="API Vault" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 20 -->
+          <article class="stack-card flip" data-category="web" style="--i: 19;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">20 &middot; SECURITY · LIVE</span><span class="status-pill active">Live</span></div>
+                <h3 class="stack-title">API Storage</h3>
+                <p class="stack-role">Encrypted API Directory</p>
+                <p class="stack-desc">Encrypted directory and registry for API endpoints featuring real-time dataset sync, protocol filters, and a sleek query console.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">React</span>
+                  <span class="tag-pill">TailwindCSS</span>
+                  <span class="tag-pill">Vite</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://ip-api-storage.netlify.app/" class="btn btn-solid-sm" target="_blank" rel="noopener">Visit live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+                  <a href="https://github.com/pratikpt1304/ip-api-storage" class="btn btn-outline-sm" target="_blank" rel="noopener">GitHub</a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="images/ip_api_storage.png" alt="API Storage" loading="lazy" onerror="this.src='images/profile.jpg'"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 21 -->
+          <article class="stack-card" data-category="ai" style="--i: 20;">
+            <div class="stack-card-inner">
+              <div class="stack-info">
+                <div class="stack-eyebrow"><span class="mono-label">21 &middot; IOT &amp; EDGE ML</span><span class="status-pill stable">Stable</span></div>
+                <h3 class="stack-title">ESP32 Wireless AI Car</h3>
+                <p class="stack-role">3D-Printed Edge ML Robotics</p>
+                <p class="stack-desc">Fully 3D-printed modular robotic car using ESP32 wireless sensor streaming and a Python Decision Tree classifier for real-time autonomous edge navigation.</p>
+                <div class="stack-tags">
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">ESP32</span>
+                  <span class="tag-pill">Decision Tree</span>
+                </div>
+                <div class="stack-actions">
+                  <a href="https://github.com/pratikpt1304/esp32-wireless-ai-car" class="btn btn-solid-sm" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-up-right-from-square"></i></a>
+                </div>
+              </div>
+              <div class="stack-media">
+                <div class="device-stage">
+                  <div class="device-frame"><img src="projects/esp32_ai_car.svg" alt="ESP32 Wireless AI Car" loading="lazy"></div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <!-- Flagship AI Spotlight -->
-        <div class="projects-grid">
-          <article class="project-card project-featured reveal" data-category="ai">
-            <div class="project-media">
-              <img src="images/project_brain_v2.png" alt="Project Brain v2" loading="lazy" onerror="this.src='images/profile.jpg'">
+    <!-- Sticky Split Story: Education, Awards & Hackathons -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="story-layout">
+          <div class="story-sticky reveal">
+            <span class="mono-label accent-label">MY STORY &amp; MILESTONES</span>
+            <h2 class="section-title">Where technology &amp; curiosity meet.</h2>
+            <div class="story-year-display">
+              <span class="story-year" id="storyYear">2026</span>
+              <span class="mono-label" id="storyCounter">01 / 08</span>
             </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">AI Runtime</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">Project Brain v2 &mdash; AI-Native Engineering Runtime</h3>
-              <p class="project-desc">An AI-native engineering runtime that eliminates repeated codebase analysis. Maintains persistent architectural memory, graph-based retrieval, and deterministic execution workflows — drastically reducing token consumption by loading only what's needed.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">AI Runtime</span>
-                <span class="tech-badge">Knowledge Graph</span>
-                <span class="tech-badge">Memory Sync</span>
-                <span class="tech-badge">Python</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/pratikpt1304/Project-Brain-v2" class="action-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
+            <p class="story-bio">Pursuing an Integrated M.Tech in AI &amp; ML at Sanjivani College of Engineering. Inspired by astrophysics and clean systems design, I build resilient AI agents and full-stack web products.</p>
+            <div class="story-interests">
+              <span class="tag-pill"><i class="fas fa-chess-knight"></i> Chess</span>
+              <span class="tag-pill"><i class="fas fa-user-astronaut"></i> Cosmology</span>
+              <span class="tag-pill"><i class="fab fa-linux"></i> Linux</span>
+              <span class="tag-pill"><i class="fas fa-meteor"></i> Astronomy</span>
             </div>
-          </article>
+          </div>
 
-          <article class="project-card project-featured reveal" data-category="ai">
-            <div class="project-media">
-              <img src="images/omniresearch_ai.png" alt="OmniResearch AI" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Deep Research</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">OmniResearch AI &mdash; Autonomous Research Platform</h3>
-              <p class="project-desc">An autonomous research platform automating deep web and local document synthesis. Runs concurrent scraper agents, cross-references facts to eliminate hallucinations, and outputs 2,000+ word cited reports with voice dictation and interactive mind-maps.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">FastAPI</span>
-                <span class="tech-badge">Multi-Agent Swarm</span>
-                <span class="tech-badge">Mermaid.js</span>
-                <span class="tech-badge">Web Speech API</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/pratikpt1304/omniresearch-ai" class="action-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
+          <div class="timeline-list">
+            <article class="timeline-item is-active reveal" data-year="2026" data-idx="01 / 08">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="mono-label">2026 &ndash; 2031 &middot; EDUCATION</span>
+              <h3>Integrated M.Tech in AI &amp; ML</h3>
+              <p>Sanjivani College of Engineering, Kopargaon. Focus on AI systems architecture, machine learning, and full-stack infrastructure.</p>
+            </article>
 
-          <article class="project-card project-featured reveal" data-category="ai">
-            <div class="project-media">
-              <img src="projects/omnitrace.svg" alt="OmniTrace Graph Fraud Investigator" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Graph AI</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">OmniTrace &mdash; Graph Fraud Investigator</h3>
-              <p class="project-desc">Graph-based fraud investigator built on FalkorDB. An autonomous agent traces sanctions exposure, laundering rings, and Sybil account clusters through multi-hop graph queries.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Python</span>
-                <span class="tech-badge">FalkorDB</span>
-                <span class="tech-badge">Graph AI</span>
-                <span class="tech-badge">Multi-Hop Queries</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/pratikpt1304/OmniTrace" class="action-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
+            <article class="timeline-item reveal" data-year="2026" data-idx="02 / 08">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="mono-label">1ST PLACE &middot; ₹10,000 CASH PRIZE</span>
+              <h3>CodeSprint AI Bootcamp</h3>
+              <p>Secured 1st Place in the AI Voice Assistant Builders Competition organized by Vedam School of Technology.</p>
+            </article>
 
-          <article class="project-card reveal" data-category="ai">
-            <div class="project-media">
-              <img src="images/saturday.png" alt="S.A.T.U.R.D.A.Y Personal AI" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Voice AI</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">S.A.T.U.R.D.A.Y &mdash; Personal AI</h3>
-              <p class="project-desc">Cross-platform voice AI powered by Gemini Live API with real-time audio, 8-layer persistent memory, and deep integrations across Notion, Drive, and Gmail.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Python</span>
-                <span class="tech-badge">Gemini Live</span>
-                <span class="tech-badge">RAG Memory</span>
-                <span class="tech-badge">Playwright</span>
-              </div>
-              <div class="project-links">
-                <span class="action-muted"><i class="fas fa-lock"></i> Private Repository</span>
-              </div>
-            </div>
-          </article>
+            <article class="timeline-item reveal" data-year="2026" data-idx="03 / 08">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="mono-label">BEST NOVELTY AWARD &middot; JULY 2026</span>
+              <h3>Innovation Sprint Hackathon</h3>
+              <p>Won the Best Novelty Award at the 6-hour hackathon organized by SOET &amp; Institution&rsquo;s Innovation Council, Sanjivani University.</p>
+            </article>
 
-          <article class="project-card reveal" data-category="ai">
-            <div class="project-media">
-              <img src="images/ip_codemaker_agent.png" alt="Codemaker Agent" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Systems &amp; AI</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">Codemaker Agent</h3>
-              <p class="project-desc">Autonomous AI developer assistant featuring a React 3D Neural Vortex dashboard, real-time telemetry HUD, and dual theme synchronization.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Rust</span>
-                <span class="tech-badge">React</span>
-                <span class="tech-badge">Tauri</span>
-                <span class="tech-badge">AI Agents</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/pratikpt1304/IP-Codemaker-Agent-ip_agent_001" class="action-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
+            <article class="timeline-item reveal" data-year="2026" data-idx="04 / 08">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="mono-label">BEST PRESENTATION AWARD</span>
+              <h3>EUREKA Pitching Competition</h3>
+              <p>Won Best Presentation Award with Team Inno8 at E-Cell Sanjivani University under E-Cell IIT Bombay&rsquo;s National Entrepreneurship Challenge 2026.</p>
+            </article>
 
-          <article class="project-card reveal" data-category="ai">
-            <div class="project-media">
-              <img src="images/ip_vexa.png" alt="Vexa" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Voice AI</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">Vexa &mdash; Next-Gen AI Assistant</h3>
-              <p class="project-desc">Autonomous virtual assistant engine engineered for multi-modal interactions with real-time speech-to-text, persistent memory, and a responsive voice interface.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Python</span>
-                <span class="tech-badge">FastAPI</span>
-                <span class="tech-badge">WebSockets</span>
-                <span class="tech-badge">Voice AI</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/pratikpt1304/IP-Vexa" class="action-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
+            <article class="timeline-item reveal" data-year="2026" data-idx="05 / 08">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="mono-label">4TH RANK OUT OF 176 TEAMS &middot; OCT 2026</span>
+              <h3>BLOCKHACK 2026</h3>
+              <p>Built DomainGuard (PS-08 multi-sig domain registry with 18/18 Hardhat tests) with Team SWAP under IEEE Blockchain Maharashtra &amp; CSBC.</p>
+            </article>
 
-          <article class="project-card reveal" data-category="ai">
-            <div class="project-media">
-              <img src="images/ip_prime_os.png" alt="Prime OS" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">OS Shell</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">Prime OS &mdash; Autonomous Desktop Shell</h3>
-              <p class="project-desc">Real-time, voice-driven AI desktop OS shell featuring a PyQt6 glassmorphic HUD, an 8-layer memory brain, settings controller, and a swarm of 12 specialized AI agents.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Python / PyQt6</span>
-                <span class="tech-badge">Google GenAI</span>
-                <span class="tech-badge">AI Army Swarm</span>
-                <span class="tech-badge">Security</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/pratikpt1304/IP-Prime" class="action-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
+            <article class="timeline-item reveal" data-year="2026" data-idx="06 / 08">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="mono-label">TRACK 17 &middot; TRANSIT AI</span>
+              <h3>AI-THON 2.0</h3>
+              <p>Created LalPari Live for real-time MSRTC bus tracking and predictive crowd occupancy with Team Pinnacle.</p>
+            </article>
 
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="images/ip_chesshub.png" alt="Chess Hub" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Multiplayer</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">Chess Hub &mdash; Multiplayer Platform</h3>
-              <p class="project-desc">Real-time multiplayer chess platform featuring automated matchmaking, interactive game lobbies, live match chat, and tactical engine analysis.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">React</span>
-                <span class="tech-badge">Node.js</span>
-                <span class="tech-badge">Socket.io</span>
-                <span class="tech-badge">Vite</span>
-              </div>
-              <div class="project-links">
-                <a href="https://ip-chesshub.netlify.app/" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/chess-hub" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
+            <article class="timeline-item reveal" data-year="2026" data-idx="07 / 08">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="mono-label">PARTICIPATION &middot; SEP 2026</span>
+              <h3>Smart Kopargaon Hackathon (SHK-2K26)</h3>
+              <p>Awarded Certificate of Appreciation as a member of Team FinGuard at Sanjivani University.</p>
+            </article>
 
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="images/ip_api_vault.png" alt="API Vault" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Infrastructure</span>
-                <span class="status-pill stable">Stable</span>
-              </div>
-              <h3 class="project-title">API Vault &mdash; Gateway &amp; Registry</h3>
-              <p class="project-desc">Central documentation registry and secure API gateway. Supports token authentication, key management, telemetry, and endpoint testing.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Node.js</span>
-                <span class="tech-badge">Express</span>
-                <span class="tech-badge">React</span>
-                <span class="tech-badge">API Registry</span>
-              </div>
-              <div class="project-links">
-                <a href="https://ip-api-vault.netlify.app/" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="images/ip_api_storage.png" alt="API Storage" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Security &amp; Data</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">API Storage &mdash; Encrypted Directory</h3>
-              <p class="project-desc">Encrypted directory and registry for API endpoints featuring real-time dataset sync, multi-category protocol filters, and a sleek query console.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">React</span>
-                <span class="tech-badge">TailwindCSS</span>
-                <span class="tech-badge">Vite</span>
-                <span class="tech-badge">API Protocol</span>
-              </div>
-              <div class="project-links">
-                <a href="https://ip-api-storage.netlify.app/" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/ip-api-storage" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="images/global_intel_dashboard.png" alt="Global Intel Dashboard" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Telemetry</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">Global Intel Dashboard</h3>
-              <p class="project-desc">Real-time intelligence aggregation platform featuring map-based threat visualization, threat indicators, world news feeds, and telemetry analytics.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">React</span>
-                <span class="tech-badge">Vite</span>
-                <span class="tech-badge">Leaflet.js</span>
-                <span class="tech-badge">TailwindCSS</span>
-              </div>
-              <div class="project-links">
-                <a href="https://ip-globalintel.netlify.app/" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/global-intel-dashboard" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="images/voxflow_shot.png" alt="VoxFlow Voice Calling Simulator" loading="lazy" onerror="this.src='images/profile.jpg'">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Voice AI</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">VoxFlow &mdash; Voice Calling Simulator</h3>
-              <p class="project-desc">AI voice calling simulator for sales &amp; support training powered by Gemini Live API, featuring real-time voice streaming and instant call audit playbacks.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Gemini Live API</span>
-                <span class="tech-badge">Voice Streaming</span>
-                <span class="tech-badge">React</span>
-                <span class="tech-badge">TailwindCSS</span>
-              </div>
-              <div class="project-links">
-                <a href="https://ip-voxflow.netlify.app/" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/IP-VoxFlow" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="ai">
-            <div class="project-media">
-              <img src="projects/lalpari_live.svg" alt="LalPari Live" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Transit AI</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">LalPari Live &mdash; MSRTC Tracking</h3>
-              <p class="project-desc">Real-time bus tracking and crowd occupancy prediction for MSRTC corridors, built for AI-THON 2.0.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">TypeScript</span>
-                <span class="tech-badge">Predictive ML</span>
-                <span class="tech-badge">Real-Time</span>
-              </div>
-              <div class="project-links">
-                <a href="https://lalpari-live.web.app" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/lalpari-live" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="projects/domainguard.svg" alt="DomainGuard" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Web3 Security</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">DomainGuard &mdash; Multi-Sig Registry</h3>
-              <p class="project-desc">Decentralized M-of-N Multi-Sig Domain Registry with emergency freeze, time-lock protection, and zero superuser backdoors (BLOCKHACK 2026).</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Multi-Sig</span>
-                <span class="tech-badge">Time-Lock</span>
-                <span class="tech-badge">Security</span>
-              </div>
-              <div class="project-links">
-                <a href="https://domainguard-2k26.web.app" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/DomainGuard" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="projects/nestro.svg" alt="Nestro Student Housing" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">PropTech AI</span>
-                <span class="status-pill stable">Live</span>
-              </div>
-              <h3 class="project-title">Nestro &mdash; Student Housing</h3>
-              <p class="project-desc">AI-powered, 0% brokerage student housing platform built with React, Firebase, and NEST AI.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">React</span>
-                <span class="tech-badge">Firebase</span>
-                <span class="tech-badge">NEST AI</span>
-              </div>
-              <div class="project-links">
-                <a href="https://nestro.web.app/" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/nestro-student-housing" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="projects/kharcha_control.svg" alt="Kharcha Control" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">FinTech PWA</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">Kharcha Control &mdash; Finance PWA</h3>
-              <p class="project-desc">Smart student finance manager, bill splitter, and savings planner powered by Gemini AI, UPI QR settle engine, and Tesseract OCR.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Gemini AI</span>
-                <span class="tech-badge">PWA</span>
-                <span class="tech-badge">Tesseract OCR</span>
-              </div>
-              <div class="project-links">
-                <a href="https://kharcha-control.web.app" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/kharcha-control" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="projects/doap_readiness.svg" alt="DOAP AI Readiness Platform" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">EdTech AI</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">DOAP AI Readiness Platform</h3>
-              <p class="project-desc">Complete student and admin campus assessment, coding hub, and placement preparation portal.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">TypeScript</span>
-                <span class="tech-badge">Gemini Tutor</span>
-                <span class="tech-badge">Coding Hub</span>
-              </div>
-              <div class="project-links">
-                <a href="https://doap-1304.web.app" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/AI-Readiness-Platform" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="ai">
-            <div class="project-media">
-              <img src="projects/esp32_ai_car.svg" alt="ESP32 Wireless AI Car" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">IoT &amp; Edge ML</span>
-                <span class="status-pill stable">Stable</span>
-              </div>
-              <h3 class="project-title">ESP32 Wireless AI Car</h3>
-              <p class="project-desc">3D-printed modular robotic car using ESP32 wireless sensor streaming and a Python Decision Tree classifier for real-time edge navigation.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">Python</span>
-                <span class="tech-badge">ESP32</span>
-                <span class="tech-badge">Decision Tree</span>
-                <span class="tech-badge">IoT</span>
-              </div>
-              <div class="project-links">
-                <a href="https://github.com/pratikpt1304/esp32-wireless-ai-car" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="projects/logicq.svg" alt="LogicQ C Programming Arena" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Competitive Arena</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">LogicQ &mdash; C Programming Arena</h3>
-              <p class="project-desc">Daily C programming challenge and competitive coding arena built for Bitwise Club.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">TypeScript</span>
-                <span class="tech-badge">C Programming</span>
-                <span class="tech-badge">Leaderboard</span>
-              </div>
-              <div class="project-links">
-                <a href="https://logicq-clanguage.web.app" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/LogicQ" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="projects/event_pulse.svg" alt="Event Pulse Platform" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">Web Platform</span>
-                <span class="status-pill stable">Stable</span>
-              </div>
-              <h3 class="project-title">Event Pulse &mdash; Event Management</h3>
-              <p class="project-desc">Modern event management platform for discovering, organizing, and managing events with ease.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">JavaScript</span>
-                <span class="tech-badge">Event Discovery</span>
-                <span class="tech-badge">Full Stack</span>
-              </div>
-              <div class="project-links">
-                <a href="https://eventpulse-su-34a42.web.app" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/Event-Pulse" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="web">
-            <div class="project-media">
-              <img src="projects/doap_learning.svg" alt="DOAP Intelligent Learning" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta">
-                <span class="project-tag">EdTech AI</span>
-                <span class="status-pill active">Active</span>
-              </div>
-              <h3 class="project-title">DOAP Intelligent Learning</h3>
-              <p class="project-desc">Full-stack intelligent learning ecosystem featuring a Google Gemini AI tutor, interactive coding workspace, and real-time cloud sync.</p>
-              <div class="tech-stack">
-                <span class="tech-badge">JavaScript</span>
-                <span class="tech-badge">Gemini AI</span>
-                <span class="tech-badge">Cloud Sync</span>
-              </div>
-              <div class="project-links">
-                <a href="https://doap-1908.web.app" class="action-link primary" target="_blank" rel="noopener">Live Demo <i class="fas fa-chevron-right"></i></a>
-                <a href="https://github.com/pratikpt1304/doap-intelligent-learning" class="action-link" target="_blank" rel="noopener">GitHub <i class="fas fa-chevron-right"></i></a>
-              </div>
-            </div>
-          </article>
-
+            <article class="timeline-item reveal" data-year="2026" data-idx="08 / 08">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <span class="mono-label">COMPETITIONS &middot; 2026</span>
+              <h3>DATA QUEST &amp; Google Student Ambassador</h3>
+              <p>Competed in DSC DATA QUEST 2026 and earned the Gemini-Powered Campus Innovation Certificate in the GSA Freshers&rsquo; Night Challenge.</p>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Skills & Expertise Section -->
-    <section class="section section-alt" id="skills">
+    <section class="section" id="skills">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Expertise</span>
-          <h2 class="section-title">Built across the entire stack.</h2>
+          <span class="mono-label accent-label">EXPERTISE</span>
+          <h2 class="section-title">Built across the<br><span class="title-muted">entire stack.</span></h2>
         </div>
 
         <div class="skills-grid">
@@ -772,42 +773,38 @@
         </div>
 
         <div class="stack-panel reveal">
-          <div class="stack-col">
-            <h3 class="stack-heading">Core Technologies</h3>
-            <div class="stack-pills">
-              <span class="stack-pill"><i class="fab fa-python"></i> Python</span>
-              <span class="stack-pill"><i class="fab fa-js"></i> JavaScript</span>
-              <span class="stack-pill"><i class="fab fa-react"></i> React</span>
-              <span class="stack-pill"><i class="fab fa-node-js"></i> Node.js</span>
-              <span class="stack-pill"><i class="fab fa-html5"></i> HTML5</span>
-              <span class="stack-pill"><i class="fab fa-css3-alt"></i> CSS3</span>
-              <span class="stack-pill"><i class="fas fa-database"></i> SQL / NoSQL</span>
-              <span class="stack-pill"><i class="fas fa-cloud"></i> Cloud</span>
-              <span class="stack-pill"><i class="fas fa-cube"></i> Three.js</span>
-              <span class="stack-pill"><i class="fas fa-brain"></i> AI / ML</span>
-            </div>
+          <span class="mono-label">CORE TECHNOLOGIES</span>
+          <div class="stack-pills">
+            <span class="stack-pill"><i class="fab fa-python"></i> Python</span>
+            <span class="stack-pill"><i class="fab fa-js"></i> JavaScript / TypeScript</span>
+            <span class="stack-pill"><i class="fab fa-react"></i> React &amp; Next.js</span>
+            <span class="stack-pill"><i class="fab fa-node-js"></i> Node.js &amp; Express</span>
+            <span class="stack-pill"><i class="fas fa-bolt"></i> FastAPI &amp; Flask</span>
+            <span class="stack-pill"><i class="fas fa-database"></i> SQL / NoSQL / FalkorDB</span>
+            <span class="stack-pill"><i class="fas fa-cloud"></i> Firebase &amp; Netlify</span>
+            <span class="stack-pill"><i class="fas fa-brain"></i> Gemini Live &amp; RAG</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Certificates & Credentials Section -->
-    <section class="section" id="certificates">
+    <section class="section section-alt" id="certificates">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">Credentials</span>
-          <h2 class="section-title">Certifications &amp; Achievements.</h2>
-          <p class="section-subtitle">Select any credential to inspect its verification details.</p>
+          <span class="mono-label accent-label">CREDENTIALS</span>
+          <h2 class="section-title">Verified certifications.</h2>
+          <p class="section-subtitle">Select any credential to inspect its verification ID and hash.</p>
         </div>
 
         <div class="certificates-grid">
           <div class="cert-card reveal" data-category="completion" data-hash="CREO-MCP-WS-07-C218" data-verification="Verified / Active" data-date="June 13, 2026" data-serial="CREO-07 / MCP-WORK">
             <div class="cert-img-container">
               <img src="certificates/cert_mcp_workshop.jpg" alt="MCP Chatbot Agents Workshop" class="cert-img" loading="lazy">
-              <span class="cert-badge badge-slate">Workshop</span>
+              <span class="cert-badge">Workshop</span>
             </div>
             <div class="cert-details">
-              <div class="cert-meta-row"><span>June 13, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
+              <div class="cert-meta-row"><span class="mono-label">JUNE 13, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
               <h3 class="cert-title">MCP Chatbot Agents Workshop</h3>
               <p class="cert-issuer">Creozen Ltd (CEO Shrinit Patil)</p>
             </div>
@@ -816,10 +813,10 @@
           <div class="cert-card reveal" data-category="completion" data-hash="NIAT-BC-COMP-08-N290" data-verification="Verified / Active" data-date="June 8, 2026" data-serial="NIAT-08 / BOOT-COMP">
             <div class="cert-img-container">
               <img src="certificates/cert_niat_bootcamp.jpg" alt="NIAT AI Bootcamp Completion" class="cert-img" loading="lazy">
-              <span class="cert-badge badge-slate">Completion</span>
+              <span class="cert-badge">Completion</span>
             </div>
             <div class="cert-details">
-              <div class="cert-meta-row"><span>June 8, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
+              <div class="cert-meta-row"><span class="mono-label">JUNE 8, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
               <h3 class="cert-title">NIAT AI Bootcamp Completion</h3>
               <p class="cert-issuer">NxtWave (CEO Rahul Attuluri)</p>
             </div>
@@ -828,10 +825,10 @@
           <div class="cert-card reveal" data-category="completion" data-hash="NIAT-PJ-COMP-09-P38A" data-verification="Verified / Active" data-date="June 21, 2026" data-serial="NIAT-09 / PROJ-COMP">
             <div class="cert-img-container">
               <img src="certificates/cert_niat_project_submission.jpg" alt="NIAT AI Bootcamp Project Submission" class="cert-img" loading="lazy">
-              <span class="cert-badge badge-slate">Completion</span>
+              <span class="cert-badge">Completion</span>
             </div>
             <div class="cert-details">
-              <div class="cert-meta-row"><span>June 21, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
+              <div class="cert-meta-row"><span class="mono-label">JUNE 21, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
               <h3 class="cert-title">NIAT AI Bootcamp Project Submission</h3>
               <p class="cert-issuer">NxtWave (CEO Rahul Attuluri)</p>
             </div>
@@ -840,10 +837,10 @@
           <div class="cert-card reveal" data-category="completion" data-hash="CREO-RAG-WS-11-R27A" data-verification="Verified / Active" data-date="June 27, 2026" data-serial="CREO-11 / RAG-WORK">
             <div class="cert-img-container">
               <img src="certificates/cert_creozen_rag_workshop.jpg" alt="Build AI-Powered Apps & Chatbots using RAG" class="cert-img" loading="lazy">
-              <span class="cert-badge badge-slate">Workshop</span>
+              <span class="cert-badge">Workshop</span>
             </div>
             <div class="cert-details">
-              <div class="cert-meta-row"><span>June 27, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
+              <div class="cert-meta-row"><span class="mono-label">JUNE 27, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
               <h3 class="cert-title">Build AI-Powered Apps &amp; Chatbots using RAG</h3>
               <p class="cert-issuer">Creozen Ltd (CEO Shrinit Patil)</p>
             </div>
@@ -852,10 +849,10 @@
           <div class="cert-card reveal" data-category="completion" data-hash="CREO-RAG-PL-12-P38D" data-verification="Verified / Active" data-date="July 13, 2026" data-serial="CREO-12 / RAG-PIPE">
             <div class="cert-img-container">
               <img src="certificates/cert_creozen_rag_pipelines.jpg" alt="Build AI-Powered Apps using RAG Pipelines" class="cert-img" loading="lazy">
-              <span class="cert-badge badge-slate">Workshop</span>
+              <span class="cert-badge">Workshop</span>
             </div>
             <div class="cert-details">
-              <div class="cert-meta-row"><span>July 13, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
+              <div class="cert-meta-row"><span class="mono-label">JULY 13, 2026</span><span class="cert-verified"><i class="fas fa-check-circle"></i> Verified</span></div>
               <h3 class="cert-title">Build AI-Powered Apps using RAG Pipelines</h3>
               <p class="cert-issuer">Creozen Ltd (CEO Shrinit Patil)</p>
             </div>
@@ -863,20 +860,62 @@
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- Closing CTA Banner -->
-    <section class="section section-cta" id="contact">
-      <div class="container cta-inner reveal">
-        <span class="section-eyebrow">Connect</span>
-        <h2 class="cta-title">Let's build something extraordinary.</h2>
-        <p class="cta-subtitle">Open to full-stack engineering, AI systems architecture, and select collaborations.</p>
-        <div class="cta-actions">
-          <a href="mailto:thoratpratik2323@gmail.com?subject=Portfolio%20Inquiry" class="btn btn-primary">Get in Touch</a>
-          <a href="https://github.com/pratikpt1304" target="_blank" rel="noopener" class="btn btn-link">GitHub Profile <i class="fas fa-chevron-right"></i></a>
+  <!-- Editorial Rounded-Top Dark Footer -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-hero reveal">
+        <div class="footer-status">
+          <span class="status-dot"></span>
+          <span class="mono-label">AVAILABLE FOR NEW WORK</span>
+        </div>
+        <h2 class="footer-title">
+          Need something built?<br>
+          <span class="footer-title-muted">Let&rsquo;s make it happen.</span>
+        </h2>
+        <div class="footer-cta">
+          <a href="mailto:thoratpratik2323@gmail.com?subject=Portfolio%20Inquiry" class="btn btn-footer-solid">
+            <span>Get in Touch</span>
+            <span class="btn-arrow-dark"><i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="/Pratik_Thorat_Resume.pdf" class="btn btn-footer-outline" download>
+            <i class="fas fa-file-arrow-down"></i>
+            <span>Download Resume</span>
+          </a>
         </div>
       </div>
-    </section>
-  </main>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#home">Home</a>
+          <a href="#projects">Work</a>
+          <a href="#about">Story &amp; Awards</a>
+          <a href="#skills">Expertise</a>
+          <a href="#certificates">Credentials</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="https://www.linkedin.com/in/pratikpt1304" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/pratikpt1304" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.instagram.com/pratik_pt1304/" target="_blank" rel="noopener">Instagram</a>
+          <a href="mailto:thoratpratik2323@gmail.com?subject=Portfolio%20Inquiry">thoratpratik2323@gmail.com</a>
+        </div>
+        <div class="footer-col">
+          <h4>Status</h4>
+          <span>Kopargaon, Maharashtra, India</span>
+          <span>Integrated M.Tech (AI &amp; ML)</span>
+          <span>Open to Full-Stack &amp; AI Roles</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-text">&copy; 2026 Pratik Thorat. All rights reserved.</p>
+        <span class="mono-label">BUILT WITH PRECISION</span>
+      </div>
+    </div>
+  </footer>
 
   <!-- Certificate Verification Sheet Modal -->
   <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="modalCertTitle">
@@ -905,41 +944,15 @@
     </div>
   </div>
 
-  <!-- Scroll to Top -->
+  <!-- Circular SVG Scroll-Progress Back to Top -->
   <button class="scroll-to-top" id="scrollToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
+    <svg class="scroll-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="scroll-ring-track" cx="22" cy="22" r="19" />
+      <circle class="scroll-ring-fill" id="scrollRingFill" cx="22" cy="22" r="19" />
+    </svg>
+    <i class="fas fa-arrow-up"></i>
   </button>
 
-  <!-- Apple-style Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <h3>Pratik Thorat</h3>
-          <p>Full Stack Developer &amp; AI Engineer.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <a href="#home">Overview</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Expertise</a>
-          <a href="#certificates">Credentials</a>
-        </div>
-        <div class="footer-col">
-          <h4>Connect</h4>
-          <a href="https://www.linkedin.com/in/pratikpt1304" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/pratikpt1304" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.instagram.com/pratik_pt1304/" target="_blank" rel="noopener">Instagram</a>
-          <a href="mailto:thoratpratik2323@gmail.com">thoratpratik2323@gmail.com</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p class="footer-text">&copy; 2026 Pratik Thorat. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script type="module" src="js/script.js?v=4.0.0"></script>
+  <script type="module" src="js/script.js?v=5.0.0"></script>
 </body>
 </html>

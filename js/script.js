@@ -1,16 +1,41 @@
 // ==========================================================================
-// Apple Liquid Glass Portfolio Controller
+// Editorial Portfolio Controller
 // ==========================================================================
 
-const navbar = document.getElementById('navbar');
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon = themeToggle?.querySelector('i');
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const navLinks = document.getElementById('navLinks');
 const scrollToTopBtn = document.getElementById('scrollToTop');
+const scrollRingFill = document.getElementById('scrollRingFill');
+const localTimeText = document.getElementById('localTimeText');
+const roleFlipper = document.getElementById('roleFlipper');
 
 // --------------------------------------------------------------------------
-// 1. Theme Persistence (Defaults to Apple Pro Dark Mode)
+// 1. Live Local Time (IST)
+// --------------------------------------------------------------------------
+function updateLocalTime() {
+  if (!localTimeText) return;
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
+  }).toLowerCase().replace(/\s+/g, '');
+  const dateStr = now.toLocaleDateString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+  localTimeText.textContent = `Local time · ${timeStr} · ${dateStr}`;
+}
+updateLocalTime();
+setInterval(updateLocalTime, 30000);
+
+// --------------------------------------------------------------------------
+// 2. Theme Toggle with View Transitions API Crossfade (Default: Light)
 // --------------------------------------------------------------------------
 function applyTheme(theme) {
   if (theme === 'dark') {
@@ -28,20 +53,42 @@ applyTheme(savedTheme);
 themeToggle?.addEventListener('click', () => {
   const isDark = document.body.getAttribute('data-theme') === 'dark';
   const next = isDark ? 'light' : 'dark';
-  applyTheme(next);
-  localStorage.setItem('theme', next);
+  const run = () => {
+    applyTheme(next);
+    localStorage.setItem('theme', next);
+  };
+  if (document.startViewTransition) {
+    document.startViewTransition(run);
+  } else {
+    run();
+  }
 });
 
 // --------------------------------------------------------------------------
-// 2. Mobile Navigation
+// 3. Hero Role Flipper
+// --------------------------------------------------------------------------
+if (roleFlipper) {
+  const roles = ['Autonomous AI.', 'Full-Stack Apps.', 'Voice Agents.', 'Cloud Systems.'];
+  const textEl = roleFlipper.querySelector('.role-text');
+  let roleIdx = 0;
+  setInterval(() => {
+    roleIdx = (roleIdx + 1) % roles.length;
+    roleFlipper.classList.add('is-switching');
+    setTimeout(() => {
+      if (textEl) textEl.textContent = roles[roleIdx];
+      roleFlipper.classList.remove('is-switching');
+    }, 240);
+  }, 2800);
+}
+
+// --------------------------------------------------------------------------
+// 4. Mobile Navigation
 // --------------------------------------------------------------------------
 mobileMenuBtn?.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('active');
   mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
   const icon = mobileMenuBtn.querySelector('i');
-  if (icon) {
-    icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
-  }
+  if (icon) icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
 });
 
 document.querySelectorAll('.nav-links a').forEach((link) => {
@@ -54,28 +101,8 @@ document.querySelectorAll('.nav-links a').forEach((link) => {
 });
 
 // --------------------------------------------------------------------------
-// 3. Liquid Glass Specular Sheen Tracking (Desktop Pointer)
+// 5. Scroll Reveal (Immediate Above-Fold + IntersectionObserver)
 // --------------------------------------------------------------------------
-const supportsHover = window.matchMedia('(hover: hover)').matches;
-if (supportsHover) {
-  document.querySelectorAll('.bento-card, .project-card, .skill-card, .stack-panel, .cert-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--gx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--gy', `${e.clientY - rect.top}px`);
-    });
-  });
-}
-
-// --------------------------------------------------------------------------
-// 4. Staggered Liquid Scroll Reveal (IntersectionObserver)
-// --------------------------------------------------------------------------
-document.querySelectorAll('.projects-grid, .skills-grid, .certificates-grid, .bento-grid').forEach((grid) => {
-  grid.querySelectorAll('.reveal').forEach((item, index) => {
-    item.style.transitionDelay = `${Math.min((index % 3) * 70, 210)}ms`;
-  });
-});
-
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -98,10 +125,34 @@ document.querySelectorAll('.reveal').forEach((el) => {
 });
 
 // --------------------------------------------------------------------------
-// 5. Project Filtering
+// 6. Sticky Story Timeline Active Tracker
+// --------------------------------------------------------------------------
+const storyYearEl = document.getElementById('storyYear');
+const storyCounterEl = document.getElementById('storyCounter');
+const timelineItems = document.querySelectorAll('.timeline-item');
+
+if (timelineItems.length > 0) {
+  const timelineObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          timelineItems.forEach((i) => i.classList.remove('is-active'));
+          entry.target.classList.add('is-active');
+          if (storyYearEl) storyYearEl.textContent = entry.target.getAttribute('data-year') || '2026';
+          if (storyCounterEl) storyCounterEl.textContent = entry.target.getAttribute('data-idx') || '01 / 08';
+        }
+      });
+    },
+    { threshold: 0.55, rootMargin: '-15% 0px -35% 0px' }
+  );
+  timelineItems.forEach((item) => timelineObserver.observe(item));
+}
+
+// --------------------------------------------------------------------------
+// 7. Stacked Project Filtering (Re-indexes Alternating Flip & Stack Offset)
 // --------------------------------------------------------------------------
 const filterButtons = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
+const stackCards = document.querySelectorAll('.stack-card');
 
 filterButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -113,21 +164,21 @@ filterButtons.forEach((btn) => {
     btn.setAttribute('aria-selected', 'true');
 
     const filter = btn.getAttribute('data-filter');
-    let visibleIdx = 0;
-    projectCards.forEach((card) => {
+    let visibleIndex = 0;
+    stackCards.forEach((card) => {
       const match = filter === 'all' || card.getAttribute('data-category') === filter;
       card.style.display = match ? '' : 'none';
       if (match) {
-        card.style.transitionDelay = `${Math.min((visibleIdx % 3) * 55, 165)}ms`;
-        card.classList.add('is-visible');
-        visibleIdx++;
+        card.style.setProperty('--i', String(visibleIndex));
+        card.classList.toggle('flip', visibleIndex % 2 === 1);
+        visibleIndex++;
       }
     });
   });
 });
 
 // --------------------------------------------------------------------------
-// 6. Certificate Verification Modal
+// 8. Certificate Verification Modal
 // --------------------------------------------------------------------------
 const certModal = document.getElementById('certModal');
 const certModalImg = document.getElementById('certModalImg');
@@ -150,12 +201,9 @@ if (certModal && certModalImg) {
   document.querySelectorAll('.cert-card').forEach((card) => {
     card.addEventListener('click', () => {
       const img = card.querySelector('.cert-img');
-      const title = card.querySelector('.cert-title')?.textContent || '-';
-      const issuer = card.querySelector('.cert-issuer')?.textContent || '-';
-
       certModalImg.src = img?.src || '';
-      if (modalCertTitle) modalCertTitle.textContent = title;
-      if (modalCertIssuer) modalCertIssuer.textContent = issuer;
+      if (modalCertTitle) modalCertTitle.textContent = card.querySelector('.cert-title')?.textContent || '-';
+      if (modalCertIssuer) modalCertIssuer.textContent = card.querySelector('.cert-issuer')?.textContent || '-';
       if (modalCertSerial) modalCertSerial.textContent = card.getAttribute('data-serial') || '-';
       if (modalCertHash) modalCertHash.textContent = card.getAttribute('data-hash') || '-';
       if (modalCertDate) modalCertDate.textContent = card.getAttribute('data-date') || '-';
@@ -178,11 +226,18 @@ if (certModal && certModalImg) {
 }
 
 // --------------------------------------------------------------------------
-// 7. Scroll Effects (Navbar Glass Elevation & Back to Top)
+// 9. Circular SVG Scroll-Progress Ring & Back to Top
 // --------------------------------------------------------------------------
+const RING_CIRCUMFERENCE = 119.38;
+
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
-  navbar?.classList.toggle('scrolled', y > 24);
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+
+  if (scrollRingFill) {
+    scrollRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
+  }
   scrollToTopBtn?.classList.toggle('show', y > 360);
 }, { passive: true });
 
@@ -191,7 +246,7 @@ scrollToTopBtn?.addEventListener('click', () => {
 });
 
 // --------------------------------------------------------------------------
-// 8. Email Links: Copy Address + Show Toast Alongside mailto:
+// 10. Email Links: Copy Address + Show Toast Alongside mailto:
 // --------------------------------------------------------------------------
 let toastTimeout;
 function showNotification(message) {
