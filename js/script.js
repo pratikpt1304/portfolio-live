@@ -31,41 +31,7 @@ if (preloader && preloaderCounter) {
   }, 24);
 }
 
-// --------------------------------------------------------------------------
-// 0. Lenis Smooth Momentum Scrolling (Desktop)
-// --------------------------------------------------------------------------
-let lenis = null;
 const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-if (typeof Lenis !== 'undefined' && !isTouch) {
-  lenis = new Lenis({
-    duration: 1.15,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true
-  });
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
-}
-
-// Smooth anchor navigation via Lenis
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener('click', (e) => {
-    const id = anchor.getAttribute('href');
-    if (id && id.length > 1) {
-      const target = document.querySelector(id);
-      if (target) {
-        e.preventDefault();
-        if (lenis) {
-          lenis.scrollTo(target, { offset: -68 });
-        } else {
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
-    }
-  });
-});
 
 // --------------------------------------------------------------------------
 // 1. Live Local Time (IST)
@@ -296,7 +262,7 @@ if (certModal && certModalImg) {
 }
 
 // --------------------------------------------------------------------------
-// 9. Circular SVG Scroll-Progress Ring, Stacked Card Dimming & Back to Top
+// 9. Circular SVG Scroll-Progress Ring & Back to Top (Zero-Reflow)
 // --------------------------------------------------------------------------
 const RING_CIRCUMFERENCE = 119.38;
 let scrollTicking = false;
@@ -310,24 +276,6 @@ function updateScrollEffects() {
     scrollRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
   }
   scrollToTopBtn?.classList.toggle('show', y > 360);
-
-  // Stacked Card Depth Dimming on desktop
-  if (window.innerWidth > 980) {
-    const visibleCards = Array.from(stackCards).filter((c) => c.style.display !== 'none');
-    visibleCards.forEach((card, idx) => {
-      const nextCard = visibleCards[idx + 1];
-      if (nextCard) {
-        const cardTop = card.getBoundingClientRect().top;
-        const nextTop = nextCard.getBoundingClientRect().top;
-        const overlap = Math.max(0, Math.min(1, (cardTop + 260 - nextTop) / 260));
-        card.style.setProperty('--dim', (overlap * 0.24).toFixed(3));
-        card.classList.toggle('is-tucked', overlap > 0.35);
-      } else {
-        card.style.setProperty('--dim', '0');
-        card.classList.remove('is-tucked');
-      }
-    });
-  }
   scrollTicking = false;
 }
 
@@ -351,11 +299,7 @@ if (previewCursor && !isTouch) {
 }
 
 scrollToTopBtn?.addEventListener('click', () => {
-  if (lenis) {
-    lenis.scrollTo(0);
-  } else {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 // --------------------------------------------------------------------------
