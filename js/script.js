@@ -22,7 +22,7 @@ function applyTheme(theme) {
   }
 }
 
-const savedTheme = localStorage.getItem('theme') || 'dark';
+const savedTheme = localStorage.getItem('theme') || 'light';
 applyTheme(savedTheme);
 
 themeToggle?.addEventListener('click', () => {
