@@ -9,10 +9,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=5.1.0">
+  <link rel="stylesheet" href="css/style.css?v=5.2.0">
   <link rel="icon" type="image/jpg" href="images/profile.jpg">
 </head>
 <body>
+  <!-- Preloader Pill Fan-Out -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-pills">
+      <span class="pre-pill p1">AI &amp; ML</span>
+      <span class="pre-pill p2">FULL STACK</span>
+      <span class="pre-pill p3">VOICE AI</span>
+      <span class="pre-pill p4">MULTI-AGENT</span>
+      <span class="pre-pill p5">SYSTEMS</span>
+    </div>
+    <div class="preloader-counter" id="preloaderCounter">000</div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="notification" id="notification" role="status" aria-live="polite"></div>
 
@@ -49,6 +61,12 @@
       </div>
     </nav>
   </header>
+
+  <!-- Skeuomorphic Pull-Cord Dark Mode Switch -->
+  <button class="pull-cord" id="pullCord" aria-label="Pull cord to toggle dark mode" title="Pull cord for dark / light mode">
+    <span class="cord-line"></span>
+    <span class="cord-knob"></span>
+  </button>
 
   <main>
     <!-- Editorial Split Hero -->
@@ -953,7 +971,10 @@
     <i class="fas fa-arrow-up"></i>
   </button>
 
+  <!-- Magnetic Preview Cursor Pill -->
+  <div class="preview-cursor" id="previewCursor" aria-hidden="true">Explore &nearr;</div>
+
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script type="module" src="js/script.js?v=5.1.0"></script>
+  <script type="module" src="js/script.js?v=5.2.0"></script>
 </body>
 </html>

@@ -2,6 +2,10 @@
 // Editorial Portfolio Controller
 // ==========================================================================
 
+const preloader = document.getElementById('preloader');
+const preloaderCounter = document.getElementById('preloaderCounter');
+const pullCord = document.getElementById('pullCord');
+const previewCursor = document.getElementById('previewCursor');
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon = themeToggle?.querySelector('i');
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -10,6 +14,22 @@ const scrollToTopBtn = document.getElementById('scrollToTop');
 const scrollRingFill = document.getElementById('scrollRingFill');
 const localTimeText = document.getElementById('localTimeText');
 const roleFlipper = document.getElementById('roleFlipper');
+
+// --------------------------------------------------------------------------
+// 00. Preloader 000 -> 100 & Pill Fan-Out
+// --------------------------------------------------------------------------
+if (preloader && preloaderCounter) {
+  let count = 0;
+  const step = setInterval(() => {
+    count = Math.min(100, count + 7);
+    preloaderCounter.textContent = String(count).padStart(3, '0');
+    if (count >= 100) {
+      clearInterval(step);
+      preloader.classList.add('is-fanning');
+      setTimeout(() => preloader.classList.add('is-done'), 380);
+    }
+  }, 24);
+}
 
 // --------------------------------------------------------------------------
 // 0. Lenis Smooth Momentum Scrolling (Desktop)
@@ -86,7 +106,7 @@ function applyTheme(theme) {
 const savedTheme = localStorage.getItem('theme') || 'light';
 applyTheme(savedTheme);
 
-themeToggle?.addEventListener('click', () => {
+function toggleThemeWithTransition() {
   const isDark = document.body.getAttribute('data-theme') === 'dark';
   const next = isDark ? 'light' : 'dark';
   const run = () => {
@@ -98,6 +118,14 @@ themeToggle?.addEventListener('click', () => {
   } else {
     run();
   }
+}
+
+themeToggle?.addEventListener('click', toggleThemeWithTransition);
+
+pullCord?.addEventListener('click', () => {
+  pullCord.classList.add('is-pulled');
+  toggleThemeWithTransition();
+  setTimeout(() => pullCord.classList.remove('is-pulled'), 320);
 });
 
 // --------------------------------------------------------------------------
@@ -268,26 +296,59 @@ if (certModal && certModalImg) {
 }
 
 // --------------------------------------------------------------------------
-// 9. Circular SVG Scroll-Progress Ring & Back to Top
+// 9. Circular SVG Scroll-Progress Ring, Stacked Card Dimming & Back to Top
 // --------------------------------------------------------------------------
 const RING_CIRCUMFERENCE = 119.38;
 let scrollTicking = false;
 
+function updateScrollEffects() {
+  const y = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+
+  if (scrollRingFill) {
+    scrollRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
+  }
+  scrollToTopBtn?.classList.toggle('show', y > 360);
+
+  // Stacked Card Depth Dimming on desktop
+  if (window.innerWidth > 980) {
+    const visibleCards = Array.from(stackCards).filter((c) => c.style.display !== 'none');
+    visibleCards.forEach((card, idx) => {
+      const nextCard = visibleCards[idx + 1];
+      if (nextCard) {
+        const cardTop = card.getBoundingClientRect().top;
+        const nextTop = nextCard.getBoundingClientRect().top;
+        const overlap = Math.max(0, Math.min(1, (cardTop + 260 - nextTop) / 260));
+        card.style.setProperty('--dim', (overlap * 0.24).toFixed(3));
+        card.classList.toggle('is-tucked', overlap > 0.35);
+      } else {
+        card.style.setProperty('--dim', '0');
+        card.classList.remove('is-tucked');
+      }
+    });
+  }
+  scrollTicking = false;
+}
+
 window.addEventListener('scroll', () => {
   if (scrollTicking) return;
   scrollTicking = true;
-  requestAnimationFrame(() => {
-    const y = window.scrollY;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
-
-    if (scrollRingFill) {
-      scrollRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
-    }
-    scrollToTopBtn?.classList.toggle('show', y > 360);
-    scrollTicking = false;
-  });
+  requestAnimationFrame(updateScrollEffects);
 }, { passive: true });
+
+// --------------------------------------------------------------------------
+// 9b. Magnetic Preview Cursor Pill on 3D Device Mockups
+// --------------------------------------------------------------------------
+if (previewCursor && !isTouch) {
+  document.querySelectorAll('.device-stage').forEach((stage) => {
+    stage.addEventListener('pointerenter', () => previewCursor.classList.add('is-visible'));
+    stage.addEventListener('pointerleave', () => previewCursor.classList.remove('is-visible'));
+    stage.addEventListener('pointermove', (e) => {
+      previewCursor.style.transform = `translate3d(${e.clientX + 14}px, ${e.clientY - 18}px, 0) scale(1)`;
+    });
+  });
+}
 
 scrollToTopBtn?.addEventListener('click', () => {
   if (lenis) {

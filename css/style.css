@@ -632,7 +632,24 @@ button {
   border-radius: var(--radius-lg);
   box-shadow: var(--card-shadow);
   overflow: hidden;
-  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+  transform-origin: center top;
+  will-change: transform, filter;
+  transition: transform 0.55s var(--ease-out), box-shadow 0.45s var(--ease-out), filter 0.45s ease;
+}
+
+.stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #1A1818;
+  opacity: var(--dim, 0);
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.35s ease;
+}
+
+.stack-card.is-tucked {
+  transform: scale(0.965);
 }
 
 .stack-card:hover {
@@ -1414,6 +1431,149 @@ button {
 }
 
 /* ==========================================================================
+   Preloader Pill Fan-Out
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: #1A1818;
+  color: #E8E4E0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  transition: opacity 0.45s var(--ease-out), visibility 0.45s ease;
+}
+
+.preloader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-pills {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pre-pill {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 10px 26px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+}
+
+.pre-pill.p1 { background: #2D3E50; color: #E8E4E0; }
+.pre-pill.p2 { background: #4A3248; color: #E8E4E0; }
+.pre-pill.p3 { background: #2E4A3E; color: #E8E4E0; }
+.pre-pill.p4 { background: #6B4438; color: #E8E4E0; }
+.pre-pill.p5 { background: #E8E4E0; color: #1A1818; }
+
+.preloader.is-fanning .pre-pill.p1,
+.preloader.is-fanning .pre-pill.p3,
+.preloader.is-fanning .pre-pill.p5 {
+  transform: translateX(-110vw) rotate(-10deg);
+  opacity: 0;
+}
+
+.preloader.is-fanning .pre-pill.p2,
+.preloader.is-fanning .pre-pill.p4 {
+  transform: translateX(110vw) rotate(10deg);
+  opacity: 0;
+}
+
+.preloader-counter {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(232, 228, 224, 0.72);
+}
+
+/* ==========================================================================
+   Skeuomorphic Pull-Cord Dark Mode Switch
+   ========================================================================== */
+.pull-cord {
+  position: fixed;
+  top: 68px;
+  right: 26px;
+  z-index: 995;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 8px 8px;
+  transform-origin: top center;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pull-cord:hover {
+  transform: translateY(6px);
+}
+
+.pull-cord.is-pulled {
+  transform: translateY(22px);
+}
+
+.cord-line {
+  width: 2px;
+  height: 54px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--text-muted) 0px,
+    var(--text-muted) 3px,
+    var(--border-strong) 3px,
+    var(--border-strong) 5px
+  );
+  border-radius: 2px;
+}
+
+.cord-knob {
+  width: 16px;
+  height: 22px;
+  border-radius: 8px 8px 10px 10px;
+  background: linear-gradient(145deg, var(--accent), var(--text));
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+/* ==========================================================================
+   Magnetic Preview Cursor Pill
+   ========================================================================== */
+.preview-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4000;
+  pointer-events: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #1A1818;
+  color: #E8E4E0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) scale(0.85);
+  transition: opacity 0.2s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.preview-cursor.is-visible {
+  opacity: 1;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 980px) {
@@ -1461,6 +1621,11 @@ button {
 }
 
 @media (max-width: 720px) {
+  .pull-cord,
+  .preview-cursor {
+    display: none;
+  }
+
   .local-time-pill {
     display: none;
   }
