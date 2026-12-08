@@ -12,6 +12,42 @@ const localTimeText = document.getElementById('localTimeText');
 const roleFlipper = document.getElementById('roleFlipper');
 
 // --------------------------------------------------------------------------
+// 0. Lenis Smooth Momentum Scrolling (Desktop)
+// --------------------------------------------------------------------------
+let lenis = null;
+const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+if (typeof Lenis !== 'undefined' && !isTouch) {
+  lenis = new Lenis({
+    duration: 1.15,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true
+  });
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+}
+
+// Smooth anchor navigation via Lenis
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener('click', (e) => {
+    const id = anchor.getAttribute('href');
+    if (id && id.length > 1) {
+      const target = document.querySelector(id);
+      if (target) {
+        e.preventDefault();
+        if (lenis) {
+          lenis.scrollTo(target, { offset: -68 });
+        } else {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+  });
+});
+
+// --------------------------------------------------------------------------
 // 1. Live Local Time (IST)
 // --------------------------------------------------------------------------
 function updateLocalTime() {
@@ -114,6 +150,12 @@ const revealObserver = new IntersectionObserver(
   },
   { threshold: 0.01, rootMargin: '60px 0px 60px 0px' }
 );
+
+document.querySelectorAll('.skills-grid, .certificates-grid').forEach((grid) => {
+  grid.querySelectorAll('.reveal').forEach((item, index) => {
+    item.style.transitionDelay = `${Math.min((index % 3) * 65, 195)}ms`;
+  });
+});
 
 document.querySelectorAll('.reveal').forEach((el) => {
   const rect = el.getBoundingClientRect();
@@ -229,20 +271,30 @@ if (certModal && certModalImg) {
 // 9. Circular SVG Scroll-Progress Ring & Back to Top
 // --------------------------------------------------------------------------
 const RING_CIRCUMFERENCE = 119.38;
+let scrollTicking = false;
 
 window.addEventListener('scroll', () => {
-  const y = window.scrollY;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
 
-  if (scrollRingFill) {
-    scrollRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
-  }
-  scrollToTopBtn?.classList.toggle('show', y > 360);
+    if (scrollRingFill) {
+      scrollRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
+    }
+    scrollToTopBtn?.classList.toggle('show', y > 360);
+    scrollTicking = false;
+  });
 }, { passive: true });
 
 scrollToTopBtn?.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (lenis) {
+    lenis.scrollTo(0);
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 });
 
 // --------------------------------------------------------------------------
