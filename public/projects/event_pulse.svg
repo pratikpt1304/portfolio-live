@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#190e26"/><stop offset="100%" stop-color="#2b1236"/></linearGradient>
+    <radialGradient id="g1" cx="70%" cy="35%" r="55%"><stop offset="0%" stop-color="#f472b6" stop-opacity="0.26"/><stop offset="100%" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/><rect width="800" height="500" fill="url(#g1)"/>
+  <rect x="44" y="38" width="712" height="424" rx="18" fill="rgba(24,16,34,0.9)" stroke="rgba(244,114,182,0.24)" stroke-width="1.5"/>
+  <circle cx="68" cy="57" r="5" fill="#ff5f56"/><circle cx="86" cy="57" r="5" fill="#ffbd2e"/><circle cx="104" cy="57" r="5" fill="#27c93f"/>
+  <text x="130" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#fbcfe8">Event Pulse — Discover &amp; Manage Live Events</text>
+  <rect x="68" y="88" width="420" height="172" rx="14" fill="rgba(244,114,182,0.16)" stroke="rgba(244,114,182,0.35)"/>
+  <text x="92" y="120" font-family="sans-serif" font-size="11" font-weight="700" fill="#f472b6">UPCOMING FLAGSHIP</text>
+  <text x="92" y="158" font-family="sans-serif" font-size="28" font-weight="700" fill="#fdf2f8">AI Builders Summit 2026</text>
+  <text x="92" y="188" font-family="sans-serif" font-size="13" fill="#e2e8f0">Main Auditorium · 420+ Registered</text>
+  <rect x="92" y="208" width="128" height="34" rx="17" fill="#ec4899"/><text x="156" y="229" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#fff">RSVP Instant</text>
+  <rect x="68" y="278" width="202" height="160" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="86" y="310" font-family="sans-serif" font-size="11" font-weight="700" fill="#a78bfa">HACKATHON</text>
+  <text x="86" y="340" font-family="sans-serif" font-size="16" font-weight="700" fill="#f8fafc">BuildFast 24H</text>
+  <text x="86" y="370" font-family="sans-serif" font-size="12" fill="#94a3b8">Team Check-in Live</text>
+  <text x="86" y="410" font-family="sans-serif" font-size="12" fill="#34d399">128 Teams</text>
+  <rect x="286" y="278" width="202" height="160" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="304" y="310" font-family="sans-serif" font-size="11" font-weight="700" fill="#38bdf8">WORKSHOP</text>
+  <text x="304" y="340" font-family="sans-serif" font-size="16" font-weight="700" fill="#f8fafc">Rust &amp; Agents</text>
+  <text x="304" y="370" font-family="sans-serif" font-size="12" fill="#94a3b8">Lab 3 · Seats Open</text>
+  <text x="304" y="410" font-family="sans-serif" font-size="12" fill="#34d399">85 Registered</text>
+  <rect x="506" y="88" width="226" height="350" rx="14" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)"/>
+  <text x="619" y="122" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#f472b6">DIGITAL EVENT PASS</text>
+  <rect x="546" y="148" width="146" height="146" rx="14" fill="#fdf2f8"/>
+  <rect x="568" y="170" width="38" height="38" rx="4" fill="#831843"/><rect x="632" y="170" width="38" height="38" rx="4" fill="#831843"/>
+  <rect x="568" y="234" width="38" height="38" rx="4" fill="#831843"/><rect x="614" y="216" width="26" height="26" rx="4" fill="#db2777"/>
+  <text x="619" y="334" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#f8fafc">VIP Access · #EP904</text>
+  <text x="619" y="362" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#94a3b8">Instant QR Check-in</text>
+  <text x="619" y="404" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#6ee7b7">JavaScript · Event Suite</text>
+</svg>

@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#041914"/><stop offset="100%" stop-color="#0b2e26"/></linearGradient>
+    <radialGradient id="g1" cx="70%" cy="30%" r="55%"><stop offset="0%" stop-color="#34d399" stop-opacity="0.25"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/><rect width="800" height="500" fill="url(#g1)"/>
+  <rect x="44" y="38" width="712" height="424" rx="18" fill="rgba(10,28,24,0.88)" stroke="rgba(110,231,183,0.22)" stroke-width="1.5"/>
+  <circle cx="68" cy="57" r="5" fill="#ff5f56"/><circle cx="86" cy="57" r="5" fill="#ffbd2e"/><circle cx="104" cy="57" r="5" fill="#27c93f"/>
+  <text x="130" y="61" font-family="sans-serif" font-size="12" font-weight="600" fill="#6ee7b7">Kharcha Control — Gemini FinTech PWA &amp; UPI Settle</text>
+  <rect x="68" y="88" width="380" height="170" rx="14" fill="rgba(16,185,129,0.12)" stroke="rgba(52,211,153,0.3)"/>
+  <text x="90" y="118" font-family="sans-serif" font-size="12" fill="#a7f3d0">MONTHLY BUDGET REMAINING</text>
+  <text x="90" y="162" font-family="sans-serif" font-size="40" font-weight="700" fill="#ecfdf5">₹8,420</text>
+  <text x="90" y="192" font-family="sans-serif" font-size="12" fill="#6ee7b7">↓ 18% less spend vs last month · Gemini Insights</text>
+  <rect x="90" y="212" width="336" height="10" rx="5" fill="rgba(255,255,255,0.1)"/><rect x="90" y="212" width="215" height="10" rx="5" fill="#34d399"/>
+  <rect x="68" y="274" width="380" height="164" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="90" y="302" font-family="sans-serif" font-size="12" font-weight="600" fill="#d1fae5">WEEKLY SPEND &amp; OCR RECEIPTS</text>
+  <rect x="96" y="360" width="34" height="58" rx="6" fill="#10b981"/><rect x="144" y="332" width="34" height="86" rx="6" fill="#34d399"/>
+  <rect x="192" y="376" width="34" height="42" rx="6" fill="#10b981"/><rect x="240" y="320" width="34" height="98" rx="6" fill="#6ee7b7"/>
+  <rect x="288" y="346" width="34" height="72" rx="6" fill="#34d399"/><rect x="336" y="368" width="34" height="50" rx="6" fill="#10b981"/>
+  <rect x="384" y="340" width="34" height="78" rx="6" fill="#34d399"/>
+  <rect x="466" y="88" width="266" height="350" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="488" y="118" font-family="sans-serif" font-size="12" font-weight="700" fill="#6ee7b7">UPI QR SETTLE ENGINE</text>
+  <rect x="528" y="140" width="142" height="142" rx="14" fill="#ecfdf5"/>
+  <rect x="548" y="160" width="36" height="36" rx="4" fill="#064e3b"/><rect x="614" y="160" width="36" height="36" rx="4" fill="#064e3b"/>
+  <rect x="548" y="226" width="36" height="36" rx="4" fill="#064e3b"/><rect x="594" y="206" width="24" height="24" rx="4" fill="#059669"/>
+  <rect x="624" y="236" width="24" height="24" rx="4" fill="#064e3b"/>
+  <text x="599" y="314" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#ecfdf5">Split Bill: ₹450 each</text>
+  <text x="599" y="338" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#a7f3d0">Tesseract OCR + SMS Parser</text>
+  <rect x="494" y="366" width="210" height="42" rx="21" fill="#10b981"/><text x="599" y="392" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#041914">Settle via UPI</text>
+</svg>

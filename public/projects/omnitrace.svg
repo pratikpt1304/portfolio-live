@@ -1,0 +1,45 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#060c18"/><stop offset="100%" stop-color="#0d1b2e"/></linearGradient>
+    <radialGradient id="g1" cx="65%" cy="45%" r="48%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/><rect width="800" height="500" fill="url(#g1)"/>
+  <rect x="44" y="38" width="712" height="424" rx="18" fill="rgba(17,25,40,0.85)" stroke="rgba(148,163,184,0.22)" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="38" rx="18" fill="rgba(255,255,255,0.04)"/>
+  <circle cx="68" cy="57" r="5" fill="#ff5f56"/><circle cx="86" cy="57" r="5" fill="#ffbd2e"/><circle cx="104" cy="57" r="5" fill="#27c93f"/>
+  <text x="130" y="61" font-family="ui-monospace, monospace" font-size="12" fill="#94a3b8">OmniTrace — FalkorDB Multi-Hop Graph Investigator</text>
+  <rect x="64" y="94" width="210" height="346" rx="12" fill="rgba(15,23,42,0.75)" stroke="rgba(56,189,248,0.2)"/>
+  <text x="82" y="122" font-family="sans-serif" font-size="11" font-weight="700" fill="#38bdf8">SANCTIONS &amp; SYBIL TRACE</text>
+  <rect x="82" y="138" width="174" height="54" rx="8" fill="rgba(239,68,68,0.14)" stroke="rgba(239,68,68,0.4)"/>
+  <text x="94" y="159" font-family="sans-serif" font-size="12" font-weight="600" fill="#fca5a5">Cluster #409 — High Risk</text>
+  <text x="94" y="178" font-family="ui-monospace, monospace" font-size="11" fill="#cbd5e1">3-Hop Laundering Ring</text>
+  <rect x="82" y="206" width="174" height="54" rx="8" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.25)"/>
+  <text x="94" y="227" font-family="sans-serif" font-size="12" font-weight="600" fill="#e2e8f0">14 Sybil Accounts</text>
+  <text x="94" y="246" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">Shared Device Graph</text>
+  <rect x="82" y="274" width="174" height="72" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="94" y="296" font-family="sans-serif" font-size="11" fill="#94a3b8">RISK SCORE</text>
+  <text x="94" y="330" font-family="sans-serif" font-size="28" font-weight="700" fill="#f87171">94.8%</text>
+  <rect x="82" y="362" width="174" height="60" rx="8" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.25)"/>
+  <text x="94" y="384" font-family="ui-monospace, monospace" font-size="11" fill="#6ee7b7">MATCH (a)-[:SENT*1..4]-&gt;(b)</text>
+  <text x="94" y="405" font-family="ui-monospace, monospace" font-size="11" fill="#94a3b8">1.8ms Cypher Query</text>
+  <rect x="290" y="94" width="446" height="346" rx="12" fill="rgba(9,14,26,0.75)" stroke="rgba(255,255,255,0.08)"/>
+  <g stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2">
+    <line x1="510" y1="265" x2="395" y2="185"/><line x1="510" y1="265" x2="625" y2="175"/>
+    <line x1="510" y1="265" x2="405" y2="355"/><line x1="510" y1="265" x2="635" y2="345"/>
+    <line x1="395" y1="185" x2="345" y2="270"/><line x1="625" y1="175" x2="685" y2="255"/>
+    <line x1="405" y1="355" x2="525" y2="395"/>
+  </g>
+  <g stroke="#f87171" stroke-opacity="0.7" stroke-width="2.5" stroke-dasharray="5 4">
+    <line x1="510" y1="265" x2="625" y2="175"/><line x1="625" y1="175" x2="685" y2="255"/>
+  </g>
+  <circle cx="510" cy="265" r="28" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2.5"/>
+  <text x="510" y="269" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#e0f2fe">HUB</text>
+  <circle cx="395" cy="185" r="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="625" cy="175" r="20" fill="rgba(239,68,68,0.25)" stroke="#f87171" stroke-width="2.5"/>
+  <text x="625" y="179" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#fecaca">SANCTION</text>
+  <circle cx="405" cy="355" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="635" cy="345" r="18" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+  <circle cx="345" cy="270" r="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="685" cy="255" r="14" fill="rgba(239,68,68,0.2)" stroke="#f87171" stroke-width="2"/>
+  <circle cx="525" cy="395" r="13" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+</svg>
