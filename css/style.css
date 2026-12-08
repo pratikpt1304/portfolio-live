@@ -623,14 +623,20 @@ button {
 }
 
 .stack-card {
-  position: relative;
+  position: sticky;
+  top: calc(80px + min(var(--i, 0), 5) * 10px);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--card-shadow);
   overflow: hidden;
-  contain: layout style paint;
-  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  transform-origin: center top;
+  transition: transform 0.4s var(--ease-out), opacity 0.35s ease, box-shadow 0.35s var(--ease-out);
+}
+
+.stack-card.is-tucked {
+  transform: scale(0.97);
+  opacity: 0.9;
 }
 
 .stack-card:hover {

@@ -276,6 +276,19 @@ function updateScrollEffects() {
     scrollRingFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
   }
   scrollToTopBtn?.classList.toggle('show', y > 360);
+
+  if (window.innerWidth > 980) {
+    const visibleCards = Array.from(stackCards).filter((c) => c.style.display !== 'none');
+    visibleCards.forEach((card, idx) => {
+      const nextCard = visibleCards[idx + 1];
+      if (nextCard) {
+        const nextTop = nextCard.getBoundingClientRect().top;
+        card.classList.toggle('is-tucked', nextTop < 240);
+      } else {
+        card.classList.remove('is-tucked');
+      }
+    });
+  }
   scrollTicking = false;
 }
 
