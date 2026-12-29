@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=5.5.0">
+  <link rel="stylesheet" href="css/style.css?v=5.6.0">
   <link rel="icon" type="image/jpg" href="images/profile.jpg">
 </head>
 <body>
@@ -42,6 +42,7 @@
           <a href="#projects">Work</a>
           <a href="#skills">Expertise</a>
           <a href="#certificates">Credentials</a>
+          <a href="#resume">Resume</a>
           <a href="#contact">Contact</a>
         </div>
       </div>
@@ -96,10 +97,10 @@
                 <span>See my work</span>
                 <span class="btn-arrow"><i class="fas fa-arrow-right"></i></span>
               </a>
-              <button type="button" class="btn btn-outline open-resume-btn">
+              <a href="#resume" class="btn btn-outline">
                 <i class="fas fa-file-lines"></i>
                 <span>Resume</span>
-              </button>
+              </a>
               <a href="mailto:thoratpratik2323@gmail.com?subject=Portfolio%20Inquiry" class="btn btn-outline">
                 <span>Hire me</span>
               </a>
@@ -878,6 +879,32 @@
         </div>
       </div>
     </section>
+
+    <!-- Direct Inline Resume Section -->
+    <section class="section" id="resume">
+      <div class="container">
+        <div class="work-header reveal">
+          <div>
+            <span class="mono-label accent-label">RESUME &middot; CV</span>
+            <h2 class="section-title">Curriculum Vitae.</h2>
+          </div>
+          <div class="resume-inline-actions">
+            <a href="/Pratik_Thorat_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline-sm">
+              <i class="fas fa-arrow-up-right-from-square"></i>
+              <span>Open Fullscreen</span>
+            </a>
+            <a href="/Pratik_Thorat_Resume.pdf" download class="btn btn-solid-sm">
+              <i class="fas fa-file-arrow-down"></i>
+              <span>Download PDF</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="resume-embed-card reveal">
+          <iframe src="/Pratik_Thorat_Resume.pdf#view=FitH" class="resume-embed-frame" title="Pratik Thorat Resume" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Editorial Rounded-Top Dark Footer -->
@@ -897,10 +924,10 @@
             <span>Get in Touch</span>
             <span class="btn-arrow-dark"><i class="fas fa-arrow-right"></i></span>
           </a>
-          <button type="button" class="btn btn-footer-outline open-resume-btn">
+          <a href="#resume" class="btn btn-footer-outline">
             <i class="fas fa-file-lines"></i>
             <span>View Resume</span>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -962,32 +989,6 @@
     </div>
   </div>
 
-  <!-- Resume Preview Modal -->
-  <div class="cert-modal" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
-    <div class="resume-modal-wrapper">
-      <div class="resume-modal-header">
-        <div class="resume-modal-title">
-          <i class="fas fa-file-lines"></i>
-          <h4 id="resumeModalTitle">Pratik Thorat &mdash; Resume</h4>
-        </div>
-        <div class="resume-modal-actions">
-          <a href="/Pratik_Thorat_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline-sm">
-            <i class="fas fa-arrow-up-right-from-square"></i>
-            <span>Open Tab</span>
-          </a>
-          <a href="/Pratik_Thorat_Resume.pdf" download class="btn btn-solid-sm">
-            <i class="fas fa-file-arrow-down"></i>
-            <span>Download PDF</span>
-          </a>
-          <button class="resume-close" id="resumeClose" aria-label="Close resume preview"><i class="fas fa-times"></i></button>
-        </div>
-      </div>
-      <div class="resume-modal-body">
-        <iframe id="resumeFrame" class="resume-iframe" title="Pratik Thorat Resume Preview"></iframe>
-      </div>
-    </div>
-  </div>
-
   <!-- Circular SVG Scroll-Progress Back to Top -->
   <button class="scroll-to-top" id="scrollToTop" aria-label="Back to top">
     <svg class="scroll-ring" viewBox="0 0 44 44" aria-hidden="true">
@@ -1000,6 +1001,6 @@
   <!-- Magnetic Preview Cursor Pill -->
   <div class="preview-cursor" id="previewCursor" aria-hidden="true">Explore &nearr;</div>
 
-  <script type="module" src="js/script.js?v=5.5.0"></script>
+  <script type="module" src="js/script.js?v=5.6.0"></script>
 </body>
 </html>

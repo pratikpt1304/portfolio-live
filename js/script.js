@@ -262,42 +262,6 @@ if (certModal && certModalImg) {
 }
 
 // --------------------------------------------------------------------------
-// 8b. Resume Preview Modal (Lazy-loaded PDF + Download Option)
-// --------------------------------------------------------------------------
-const resumeModal = document.getElementById('resumeModal');
-const resumeFrame = document.getElementById('resumeFrame');
-const resumeClose = document.getElementById('resumeClose');
-const resumeBtns = document.querySelectorAll('.open-resume-btn');
-
-function closeResumeModal() {
-  if (!resumeModal) return;
-  resumeModal.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-if (resumeModal && resumeFrame) {
-  resumeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!resumeFrame.getAttribute('src')) {
-        resumeFrame.setAttribute('src', '/Pratik_Thorat_Resume.pdf#view=FitH');
-      }
-      resumeModal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    });
-  });
-
-  resumeClose?.addEventListener('click', closeResumeModal);
-  resumeModal.addEventListener('click', (e) => {
-    if (e.target === resumeModal) closeResumeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && resumeModal.classList.contains('open')) {
-      closeResumeModal();
-    }
-  });
-}
-
-// --------------------------------------------------------------------------
 // 9. Circular SVG Scroll-Progress Ring & Back to Top (Zero-Reflow)
 // --------------------------------------------------------------------------
 const RING_CIRCUMFERENCE = 119.38;
