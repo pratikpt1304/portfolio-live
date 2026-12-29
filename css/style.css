@@ -1327,6 +1327,81 @@ button {
 }
 
 /* ==========================================================================
+   Resume Preview Modal
+   ========================================================================== */
+.resume-modal-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  height: min(88vh, 860px);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.35);
+  animation: modalEditorialIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resume-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.resume-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.resume-modal-title i {
+  color: var(--accent);
+}
+
+.resume-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.resume-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.resume-close:hover {
+  transform: scale(1.06);
+}
+
+.resume-modal-body {
+  flex: 1;
+  background: var(--bg-alt);
+}
+
+.resume-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ==========================================================================
    Toast & Circular SVG Scroll-Progress Back to Top
    ========================================================================== */
 .notification {
